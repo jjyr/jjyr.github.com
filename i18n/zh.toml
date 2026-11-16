@@ -10,6 +10,9 @@ other = "文章导航"
 [about]
 other = "关于"
 
+[posts]
+other = "文章"
+
 [all_posts]
 other = "全部文章"
 

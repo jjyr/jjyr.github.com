@@ -1,6 +1,5 @@
 {{ define "main" }}
 <section class="posts-section">
-  <h1 class="section-title">{{ i18n "all_posts" | default "全部文章" }}</h1>
   {{ if gt (len .RegularPages) 0 }}
     <ul class="post-list" role="list">
       {{ range .RegularPages.ByDate.Reverse }}
