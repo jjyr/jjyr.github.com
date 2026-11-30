@@ -4,8 +4,8 @@ Maintain a minimal bilingual personal site and blog built with Hugo.
 
 ## Development and deployment
 
-- Work on `source`, the default branch. Preview with `hugo server -D` and verify with `hugo --minify`.
-- Use `git publish` after committing source changes. It prepares posts and images, validates the generated site, commits generated changes together and pushes `source`. GitHub Actions deploys the Pages artifact from `source`. Preserve `CNAME` in the published output and keep generated files out of Git.
+- Work on `source`, the default branch. Use the versions pinned in `mise.toml`. Preview with `mise run preview` and validate with `mise run check`.
+- Use `mise run publish` or its Git alias `git publish` after committing source changes. It prepares posts and images, validates the generated site, commits generated changes together and pushes `source`. GitHub Actions deploys the Pages artifact from `source`. Preserve `CNAME` in the published output and keep generated files out of Git.
 - Leave `archive` as the frozen Jekyll snapshot and `master` as the legacy build snapshot. Do not migrate Jekyll content or merge `master` into `source`.
 
 ## Pages and style

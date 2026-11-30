@@ -1,0 +1,46 @@
+[tools]
+hugo-extended = "0.162.1"
+hk = "2.4.0"
+pkl = "0.32.1"
+python = "3.12.13"
+uv = "0.11.19"
+agy = "1.5.20"
+"conda:libjpeg-turbo" = "3.1.4.1"
+
+[env]
+# Run uv scripts with the project Python selected by mise.
+UV_PYTHON_PREFERENCE = "only-system"
+
+[tasks.setup]
+description = "Configure this clone's Git hooks and publish alias"
+run = [
+  "git config --local core.hooksPath .githooks",
+  "git config --local alias.publish '!mise run publish'",
+]
+
+[tasks.preview]
+run = "hugo server -D"
+
+[tasks.new]
+run = "hugo new"
+
+[tasks.build]
+run = "hugo --gc --minify --cleanDestinationDir"
+
+[tasks.check]
+run = "uv run --script scripts/validate.py"
+
+[tasks.publish]
+run = "uv run --script scripts/publish.py"
+
+[tasks.summarize]
+run = "uv run --script scripts/summarize.py"
+
+[tasks.translate]
+run = "uv run --script scripts/translate.py"
+
+[tasks.normalize]
+run = "uv run --script scripts/normalize_translation.py"
+
+[tasks.optimize-images]
+run = "uv run --script scripts/optimize_images.py"

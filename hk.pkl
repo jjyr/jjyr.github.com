@@ -6,7 +6,7 @@ hooks {
     stage = false
     steps {
       ["site"] {
-        check = "uv run --script scripts/validate.py"
+        check = "mise run check"
       }
     }
   }
