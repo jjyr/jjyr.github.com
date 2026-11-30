@@ -22,6 +22,8 @@ import sys
 from pathlib import Path
 import yaml
 
+from normalize_translation import normalize_translation
+
 
 def find_agy_binary(custom_path: str | None = None) -> str:
     if custom_path and os.path.exists(custom_path):
@@ -132,13 +134,13 @@ def translate_file(file_path: Path, agy_path: str, model: str | None = None, for
     if "title" in parsed_fm:
         original_title = str(parsed_fm["title"])
         print(f"  Translating title: '{original_title}'")
-        en_title = translate_title(original_title, agy_path, model)
+        en_title = normalize_translation(translate_title(original_title, agy_path, model))
         print(f"  -> '{en_title}'")
         new_fm = replace_title_in_frontmatter(raw_fm, en_title)
 
     if body.strip():
         print(f"  Translating Markdown body ({len(body)} characters)...")
-        en_body = translate_body(body, agy_path, model)
+        en_body = normalize_translation(translate_body(body, agy_path, model))
     else:
         en_body = ""
 

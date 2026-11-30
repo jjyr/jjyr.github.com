@@ -16,7 +16,7 @@ Expanding on this, each leap in an AI model produces new intelligence; this heig
 
 This self-reinforcing feedback loop got me thinking: what natural process can serve as an analogy for RSI?
 
-I was reminded of rabbit reproduction: rabbits mature very quickly, and offspring immediately become "breeding tools" for the next round. Starting with just two rabbits, they can overrun an entire island in just a few cycles. However, this analogy only captures AI's ability to replicate, not to self-improve. The 100th generation of rabbits possesses no greater capabilities than the original pair—there are simply more of them.
+I was reminded of rabbit reproduction: rabbits mature very quickly, and offspring immediately become "breeding tools" for the next round. Starting with just two rabbits, they can overrun an entire island in just a few cycles. However, this analogy only captures AI's ability to replicate, not to self-improve. The 100th generation of rabbits possesses no greater capabilities than the original pair-there are simply more of them.
 
 Instead, a recent *Resident Evil* movie made me realize that RSI is much closer to the G-Virus in the franchise. The G-Virus continuously drives its host to mutate. Every time you encounter the boss in the game, you find it has undergone another round of RSI, evolving from form G1 all the way to G5, with both its physical form and destructive power leaping to the next tier.
 
@@ -32,9 +32,9 @@ However, the self-iteration of intelligence is not a pure software loop floating
 
 ![RSI Economic](/images/rsi-economic-loop.svg)
 
-Much like Moore's Law today, gains initially came from sustained investments in fabrication processes, later shifting to algorithmic improvements and architectural breakthroughs—which is precisely the phase we are in now. When it will finally plateau in the future remains unknown.
+Much like Moore's Law today, gains initially came from sustained investments in fabrication processes, later shifting to algorithmic improvements and architectural breakthroughs-which is precisely the phase we are in now. When it will finally plateau in the future remains unknown.
 
-Yet this exponential growth is clearly constrained by external factors. Once the low-hanging fruit has been picked, solving far harder problems becomes necessary to reach the fruit hanging higher up. Doubling performance each time demands ever-increasing resources—such as relying on TSMC's manufacturing ecosystem to build new chips, or requiring next-gen EDA tools to design 3D stacking. This shift—from merely packing more transistors to wrestling with complex lithography, 3D stacking, and architectural overhauls—fundamentally drives up technical complexity, as well as R&D and manufacturing costs.
+Yet this exponential growth is clearly constrained by external factors. Once the low-hanging fruit has been picked, solving far harder problems becomes necessary to reach the fruit hanging higher up. Doubling performance each time demands ever-increasing resources-such as relying on TSMC's manufacturing ecosystem to build new chips, or requiring next-gen EDA tools to design 3D stacking. This shift-from merely packing more transistors to wrestling with complex lithography, 3D stacking, and architectural overhauls-fundamentally drives up technical complexity, as well as R&D and manufacturing costs.
 
 The same applies to AI advancements. Intelligence improvements inevitably run into the physical limits of hardware and artificial neurons. As parameter counts surge, larger hardware clusters are needed to run them; much like human industrial production, the greater the concentration, the stronger the economies of scale.
 
@@ -46,7 +46,7 @@ In my view, most barriers are fundamentally economic: **the limits of intelligen
 
 ## Constraint 1: Economic Factors
 
-Does greater intelligence always yield greater returns? Suppose AI truly reaches a point in the future where it can directly replace human workers at a lower cost—will employers prioritize hiring AI?
+Does greater intelligence always yield greater returns? Suppose AI truly reaches a point in the future where it can directly replace human workers at a lower cost-will employers prioritize hiring AI?
 
 Of course they will! Yet paradoxically, this is where the self-limiting nature of capitalism reveals itself.
 
@@ -79,7 +79,7 @@ Cloud providers certainly seek to maximize profits, but the server cluster and e
 
 Breaking through these inflection points demands quantum leaps in foundational technologies: energy, semiconductor processes, analog computing, architectures, and algorithms. While AI itself will accelerate breakthroughs in these fields, that acceleration is also constrained: **we can only afford the degree of intelligence that remains economically viable.** If current operations cannot generate positive cash flow, the funding runway will snap long before underlying technical breakthroughs materialize.
 
-In computer hardware, there is a well-known concept called the **Memory Wall**—no matter how powerful a processor's computing capability is, it eventually gets choked by sluggish memory read/write latency.
+In computer hardware, there is a well-known concept called the **Memory Wall**-no matter how powerful a processor's computing capability is, it eventually gets choked by sluggish memory read/write latency.
 
 We can similarly introduce the concept of the **Carbon Wall**: **silicon intelligence wants to iterate at digital clock speeds, but it remains physically throttled by the sluggish pace of our carbon-based world.**
 
@@ -91,11 +91,11 @@ On the supply side, energy infrastructure, grid upgrades, and chip manufacturing
 
 Without competition, an ecosystem easily settles into a long-term local optimum, much like the dodo.
 
-Big tech has repeatedly demonstrated this throughout history: years ago, Google developed stunning chatbots like Meena and LaMDA internally, yet chose to shelve them for years to safeguard its existing search ad revenues—until OpenAI emerged to shatter the monopolistic equilibrium.
+Big tech has repeatedly demonstrated this throughout history: years ago, Google developed stunning chatbots like Meena and LaMDA internally, yet chose to shelve them for years to safeguard its existing search ad revenues-until OpenAI emerged to shatter the monopolistic equilibrium.
 
 Today, driven by commercial interests and the pursuit of monopoly, players like OpenAI and Anthropic have likewise begun erecting barriers under the banner of safety and compliance, strictly restricting weight distribution and API use cases. Once a monopoly takes hold, the most rational commercial move is to abandon risky, massive capital investments and instead coast on existing models. Anthropic's recent Opus 5.5 model even directly restricts usage in chip design. Had open-source models like DeepSeek not emerged, one can imagine monopolists locking away even more cutting-edge technology to harvest outsized profits. They may cloak their decisions in high-minded justifications like safety, but the root cause is simply the inherent greed and monopolistic instinct of capital.
 
-Only by allowing technology to diffuse across the entire industry—enabling more vendors to build tailored hardware and deliver cheaper AI services—can global resources be mobilized to push RSI forward and guide AI models out of capital monopoly's local optimum.
+Only by allowing technology to diffuse across the entire industry-enabling more vendors to build tailored hardware and deliver cheaper AI services-can global resources be mobilized to push RSI forward and guide AI models out of capital monopoly's local optimum.
 
 ## The Local Optimum
 
@@ -114,4 +114,4 @@ When the evolution of AI elevates to the existential plane of national security 
 
 There is, of course, an even simpler dilemma: humanity goes extinct before RSI can break through the Carbon Wall. However, this scenario yields few interesting conclusions, so we won't dwell on it.
 
-The fascination of thought experiments like this lies in how they occasionally lead to counterintuitive conclusions. For instance, while interstate rivalry is generally viewed as negative, in our thought experiment, geopolitical competition and conflict can break through capitalism's resource-allocation bottlenecks—rendering it, paradoxically, a boon for AI progress.
+The fascination of thought experiments like this lies in how they occasionally lead to counterintuitive conclusions. For instance, while interstate rivalry is generally viewed as negative, in our thought experiment, geopolitical competition and conflict can break through capitalism's resource-allocation bottlenecks-rendering it, paradoxically, a boon for AI progress.

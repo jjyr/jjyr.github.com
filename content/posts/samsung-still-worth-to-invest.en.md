@@ -28,7 +28,7 @@ Google's TPU, Amazon's Trainium, and proprietary silicon from Chinese tech giant
 
 Capable hyperscalers refuse to surrender their margins to Nvidia indefinitely, turning in droves to in-house silicon.
 
-This sword has hovered in the air since last year's "DeepSeek moment." It will not drop suddenly; rather, it will gradually slice into Nvidia’s margins—first replacing Nvidia silicon in inference workloads, then progressively encroaching on training clusters, eventually showing up in Nvidia’s forward order books.
+This sword has hovered in the air since last year's "DeepSeek moment." It will not drop suddenly; rather, it will gradually slice into Nvidia’s margins-first replacing Nvidia silicon in inference workloads, then progressively encroaching on training clusters, eventually showing up in Nvidia’s forward order books.
 
 Tracing the supply chain upstream: tech giants will develop in-house chips to defend margins, but custom ASICs cannot be conjured from sand alone. High Bandwidth Memory (HBM) is the indispensable bottleneck.
 
@@ -60,7 +60,7 @@ This provides Samsung with an attractive profile: high margins coupled with comp
 
 I prompted an AI model to simulate the relationship between earnings growth and share price performance.
 
-Because buying individual South Korean shares directly can be cumbersome, I chose the EWY ETF—a basket of South Korean equities where Samsung and SK Hynix account for roughly ~45% of total holdings.
+Because buying individual South Korean shares directly can be cumbersome, I chose the EWY ETF-a basket of South Korean equities where Samsung and SK Hynix account for roughly ~45% of total holdings.
 
 I ran the following projection:
 
@@ -88,6 +88,6 @@ How you structure this forecast depends on your outlook on AI infrastructure bui
 "The duck is the first to know when spring waters warm."
 Programmers are the first ducks in the pond.
 
-Many worry the AI cycle is nearing its tail end or teetering toward a dot-com style bust. But as a software engineer who uses AI tools every day—writing code with AI, generating this Hugo blog with AI, and cross-referencing market data with AI—this feels like the closest thing to an Industrial Revolution I have ever witnessed. If we are genuinely embarking on a new industrial era, what is there to fear?
+Many worry the AI cycle is nearing its tail end or teetering toward a dot-com style bust. But as a software engineer who uses AI tools every day-writing code with AI, generating this Hugo blog with AI, and cross-referencing market data with AI-this feels like the closest thing to an Industrial Revolution I have ever witnessed. If we are genuinely embarking on a new industrial era, what is there to fear?
 
 Samsung and SK Hynix have already surged over the past year. I did not track or hold them previously, but I have resolved to practice what I preach: accumulating quality positions on dips.

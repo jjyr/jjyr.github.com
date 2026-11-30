@@ -14,7 +14,7 @@ The "Big Three" (Claude Code, Codex, OpenCode) all support multi-agent orchestra
 
 We can use workflow orchestration plugins such as `superpowers`, `compound-engineering-plugin/`, etc., to manage the brainstorm -> plan -> execute -> review lifecycle, and assign multiple agents to act as distinct team members collaborating at specific stages.
 
-Multi-agent setups prove more effective in many scenarios: assigning each agent a single domain maximizes context utilization while reducing overall run time. However, such orchestration remains largely linear—quite different from what I envision.
+Multi-agent setups prove more effective in many scenarios: assigning each agent a single domain maximizes context utilization while reducing overall run time. However, such orchestration remains largely linear-quite different from what I envision.
 
 In my view, task orchestration should more closely resemble real-world software engineering workflows, decomposing tasks along two dimensions:
 1. Decomposing the feature across domains.
@@ -32,7 +32,7 @@ I see two primary roles for a memory system:
 
 The first is contextual memory, supplementing the prompt context. For instance, remembering what the user is working on reduces repetitive input. I use a global `AGENTS.md` to record login procedures and purposes for remote machines, allowing ChatGPT to retain this context automatically. Since we are discussing purpose rather than implementation (which constantly evolves), I consider `AGENTS.md` a form of memory.
 
-The second is behavioral memory—recording user habits and using historical actions to inform decisions. Recently, Codex added agent-assisted review approvals to automatically permit low-risk actions. This comes close to my expectation for decision support, though currently each review approval appears to exist in isolated context without connecting to a unified memory system.
+The second is behavioral memory-recording user habits and using historical actions to inform decisions. Recently, Codex added agent-assisted review approvals to automatically permit low-risk actions. This comes close to my expectation for decision support, though currently each review approval appears to exist in isolated context without connecting to a unified memory system.
 
 A proper memory system must record, update, and decay memories automatically. Adding instructions to a global `AGENTS.md` and updating it periodically achieves similar results today, but still frequently relies on manual prompt triggers. A superior memory system would enable users to define memory policies and adapt memories more proactively.
 
@@ -59,6 +59,6 @@ Introspection should be integrated directly into the workflow, eliminating repea
 
 ## Omakase
 
-In the distant future, upcoming features from Claude Code / Codex may flatten differentiation across coding agents. But until models approach perfection, the areas discussed here—and potentially many more—leave ample room for personalized agent specialization.
+In the distant future, upcoming features from Claude Code / Codex may flatten differentiation across coding agents. But until models approach perfection, the areas discussed here-and potentially many more-leave ample room for personalized agent specialization.
 
 > *Omakase* refers to leaving the menu entirely to the chef; even within the bounds of traditional Japanese cuisine, there is ample room for distinct expression.
