@@ -11,6 +11,9 @@
     {{ .Content }}
   </div>
   {{ if $isPost }}
+    {{ if eq .Language.Lang "en" }}
+      {{ with .Params.translation_model }}<blockquote>Translated from Chinese by {{ . }}.</blockquote>{{ end }}
+    {{ end }}
     {{ $prev := .PrevInSection }}
     {{ $next := .NextInSection }}
     {{ if or $prev $next }}

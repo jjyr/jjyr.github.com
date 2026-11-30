@@ -2,6 +2,7 @@
 title: "SpaceX 的市梦率"
 date: 2026-06-14T21:44:02+08:00
 draft: false
+description: "SpaceX 的估值里，有多少押在还没建成的太空数据中心上？我从发射与 Starlink 的现有收入出发，估算轨道算力的潜在需求，再看即使业务进展顺利，要多少年才能撑起今天的市值。"
 ---
 
 尝试下对 Space X 估值

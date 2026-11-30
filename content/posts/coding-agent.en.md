@@ -2,6 +2,7 @@
 title: "What Directions Are Left for Coding Agents?"
 date: 2026-03-22T10:00:00+08:00
 draft: false
+description: "With Claude Code and Codex already available, why build a personal coding agent? I look at four places to make one your own: task orchestration, memory, scheduling and self-reflection."
 ---
 
 In March 2026, AI agents can run continuously for hours generating high-quality code, yet they might still make blatantly foolish decisions on minor design details. Coding agents like Claude Code, Codex, and OpenCode have nearly conquered the market, but personal and self-hosted coding agents continue to emerge.

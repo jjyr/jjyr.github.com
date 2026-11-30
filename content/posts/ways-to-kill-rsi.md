@@ -2,6 +2,7 @@
 title: "未来杀死 RSI 的一些方法"
 date: 2026-09-26T19:27:42+08:00
 draft: false
+description: "如果 AI 能参与改进下一代 AI，为什么这个循环还可能停下来？我用摩尔定律作参照，推演投资回报、智能提升的成本和垄断如何限制递归自我改进，以及国家间的竞争为何可能改变结果。"
 ---
 ![Human Wage vs AI Cost](/images/way-to-kill-rsi.jpg)
 

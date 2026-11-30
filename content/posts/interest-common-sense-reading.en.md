@@ -2,6 +2,7 @@
 title: "Interest, Common Sense, and Reading"
 date: 2026-06-30T15:48:36+08:00
 draft: false
+description: "After reading a history of interest rates, I could recall a few stories. How much of the book would shape my judgment? I explore how putting an idea to work helps it become common sense."
 ---
 
 Perhaps reading also requires introducing a conversion rate. Many books are interesting when you read them, but they are easy to forget afterward or fail to crystallize into deeper mental models.

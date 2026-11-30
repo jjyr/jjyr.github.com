@@ -35,15 +35,15 @@ def check_bilingual_pairs(content_dir: Path) -> tuple[list[Path], list[Path]]:
 
     return sorted(missing_en), sorted(missing_zh)
 
-def main() -> int:
-    repo_root = Path(__file__).resolve().parent.parent
+def main(repo_root=None) -> int:
+    repo_root = repo_root or Path(__file__).resolve().parent.parent
     content_dir = repo_root / "content"
 
     missing_en, missing_zh = check_bilingual_pairs(content_dir)
 
     if missing_en or missing_zh:
         print("\n" + "=" * 65, file=sys.stderr)
-        print("[WARNING] Git commit blocked: Incomplete bilingual content!", file=sys.stderr)
+        print("[WARNING] Publication blocked: Incomplete bilingual content!", file=sys.stderr)
         print("=" * 65, file=sys.stderr)
 
         if missing_en:
@@ -63,7 +63,7 @@ def main() -> int:
                 print(f"  - {rel_zh}  (source: {rel_en})", file=sys.stderr)
 
         print("\nPlease translate missing pages or run:", file=sys.stderr)
-        print("  uv run python scripts/translate.py --missing\n", file=sys.stderr)
+        print("  git publish\n", file=sys.stderr)
         print("=" * 65 + "\n", file=sys.stderr)
         return 1
 

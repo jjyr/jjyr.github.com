@@ -2,6 +2,7 @@
 title: "Reading Lee Kuan Yew's Memoirs: How I Began Understanding the World Through Realism"
 date: 2026-06-13T22:34:06+08:00
 draft: false
+description: "Reading Lee Kuan Yew’s memoirs changed how I think about institutions. Singapore’s struggles with state-building and small-country diplomacy made me ask what practical problem a policy was meant to solve."
 ---
 
 The book that has benefited me most so far this year is *The Singapore Story: Memoirs of Lee Kuan Yew*.

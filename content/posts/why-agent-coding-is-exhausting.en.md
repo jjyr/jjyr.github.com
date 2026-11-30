@@ -2,6 +2,7 @@
 title: "Why Coding with Agents Is Exhausting"
 date: 2026-10-23T23:12:36+08:00
 draft: false
+description: "Why does an afternoon with a coding agent leave me exhausted? Repeating Git instructions and clarifying requirements led me to build Pot, then archive it and rethink how to give agents the context behind my decisions."
 ---
 
 > **Update (2026-11-08)**: My thinking about Pot and assistant-style AI has changed. Pot is now archived. See the Postscript at the end.

@@ -2,6 +2,7 @@
 title: "Why I Still Believe Samsung Is Worth Investing In"
 date: 2026-02-25T15:02:03+08:00
 draft: false
+description: "After a year of gains in Samsung shares, why would I still consider buying on a pullback? I trace AI compute demand back to high-bandwidth memory and examine Samsung’s place in that market."
 ---
 
 When gold miners crowd the hills, sell shovels instead.

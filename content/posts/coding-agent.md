@@ -2,6 +2,7 @@
 title: "Coding agent 还有哪些方向可以做？"
 date: 2026-03-22T10:00:00+08:00
 draft: false
+description: "有了 Claude Code 和 Codex，自己做 coding agent 还有什么可做？从任务编排、记忆、定时任务和自省出发，我梳理了个人开发者仍能按自己的工作习惯设计的部分。"
 ---
 
 2026 年 3 月，现在的 AI agent 可以持续几个小时运作去生成高质量代码，也可能在一个细节设计上做出明显愚蠢的决策。Claude code, Codex, Opencode 等 coding agent 几乎占领市场，但个人自用的 coding agent 也层出不穷。

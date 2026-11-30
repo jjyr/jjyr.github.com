@@ -2,6 +2,7 @@
 title: "SpaceX's Price-to-Dream Ratio"
 date: 2026-06-14T21:44:02+08:00
 draft: false
+description: "How much of SpaceX’s valuation rests on data centers that have yet to reach orbit? I start with launch and Starlink revenue, then model how much orbital computing demand it would take to justify the price."
 ---
 
 An attempt at valuing SpaceX.

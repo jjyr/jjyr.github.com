@@ -20,7 +20,7 @@ check_file() {
 }
 
 check_file "$tmp_dir/index.html"
-check_file "$tmp_dir/posts/index.html"
+check_file "$tmp_dir/about/index.html"
 
 first_post="$(find "$tmp_dir/posts" -mindepth 2 -maxdepth 2 -name index.html | head -n 1)"
 if [[ -z "$first_post" ]]; then

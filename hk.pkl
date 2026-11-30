@@ -1,0 +1,13 @@
+amends "package://github.com/jdx/hk/releases/download/v2.4.0/hk@2.4.0#/Config.pkl"
+
+hooks {
+  ["pre-push"] {
+    fix = false
+    stage = false
+    steps {
+      ["site"] {
+        check = "uv run --script scripts/validate.py"
+      }
+    }
+  }
+}

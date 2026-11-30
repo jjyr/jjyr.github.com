@@ -2,6 +2,7 @@
 title: "Some Ways to Kill RSI in the Future"
 date: 2026-09-26T19:27:42+08:00
 draft: false
+description: "What could slow recursive self-improvement even if AI helps build its successor? Drawing on Moore’s law, I explore investment returns, the cost of smarter models, monopoly power and competition between states."
 ---
 
 ![Human Wage vs AI Cost](/images/way-to-kill-rsi.jpg)

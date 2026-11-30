@@ -17,8 +17,8 @@
       <div class="site-header-inner">
         <a href="{{ "/" | relLangURL }}" class="site-brand">{{ .Site.Title }}</a>
         <nav class="site-nav" aria-label="{{ i18n "main_navigation" }}">
-          <a href="{{ "/" | relLangURL }}"{{ if .IsHome }} class="active" aria-current="page"{{ end }}>{{ i18n "home" }}</a>
-          <a href="{{ "posts/" | relLangURL }}"{{ if eq .Section "posts" }} class="active" aria-current="page"{{ end }}>{{ i18n "posts" }}</a>
+          <a href="{{ "/" | relLangURL }}"{{ if or .IsHome (eq .Section "posts") }} class="active" aria-current="page"{{ end }}>{{ i18n "posts" }}</a>
+          <a href="{{ "about/" | relLangURL }}"{{ if eq .Layout "about" }} class="active" aria-current="page"{{ end }}>{{ i18n "about" }}</a>
           <a href="{{ "index.xml" | relLangURL }}">RSS</a>
           {{ if eq .Language.Lang "zh" }}
             {{ with .Translations }}

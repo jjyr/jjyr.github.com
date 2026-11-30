@@ -1,16 +1,10 @@
-{{ define "main" }}
-<section class="posts-section">
-  {{ if gt (len .RegularPages) 0 }}
-    <ul class="post-list" role="list">
-      {{ range .RegularPages.ByDate.Reverse }}
-        <li class="post-item">
-          <a href="{{ .RelPermalink }}" class="post-link">{{ .Title }}</a>
-          {{ partial "relative-time.html" . }}
-        </li>
-      {{ end }}
-    </ul>
-  {{ else }}
-    <p class="empty">{{ i18n "no_posts" | default "暂无文章。" }}</p>
-  {{ end }}
-</section>
-{{ end }}
+<!doctype html>
+<html lang="{{ .Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Title }}</title>
+  <link rel="canonical" href="{{ .Site.Home.Permalink }}">
+  <meta http-equiv="refresh" content="0; url={{ .Site.Home.RelPermalink }}">
+</head>
+<body><a href="{{ .Site.Home.RelPermalink }}">{{ i18n "all_posts" }}</a></body>
+</html>

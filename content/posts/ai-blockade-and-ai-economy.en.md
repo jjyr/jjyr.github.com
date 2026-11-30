@@ -2,6 +2,7 @@
 title: "The AI Blockade and the AI Economy"
 date: 2026-06-27T15:56:34+08:00
 draft: false
+description: "Restricting access to frontier AI models could push customers toward open alternatives. I examine what that would mean for OpenAI and Anthropic’s pricing power, and for the restrictions themselves."
 ---
 
 My view is that blockading frontier AI models is economically unsustainable.
