@@ -256,11 +256,19 @@ relative-time:focus .abs-date {
   margin-bottom: 0.4rem;
 }
 
-.post-header .post-date {
-  display: block;
+.post-byline {
   font-size: 0.82rem;
   color: var(--muted);
-  margin-top: 0.35rem;
+  margin: 0.35rem 0 0;
+}
+
+.post-byline a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.post-byline span {
+  white-space: nowrap;
 }
 
 .post-content {

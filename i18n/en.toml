@@ -30,3 +30,6 @@ other = "Previous"
 
 [next_post]
 other = "Next"
+
+[updated]
+other = "Updated"

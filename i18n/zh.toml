@@ -30,3 +30,6 @@ other = "上一篇"
 
 [next_post]
 other = "下一篇"
+
+[updated]
+other = "更新于"

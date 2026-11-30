@@ -93,6 +93,19 @@
 {{- end -}}
 {{- end -}}
 {{- if eq $ogType "article" -}}
+{{- $article := dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "mainEntityOfPage" .Permalink
+  "headline" .Title
+  "description" $description
+  "inLanguage" .Language.Locale
+  "author" (dict "@type" "Person" "name" (.Site.Params.name | default .Site.Title) "url" ("about/" | absLangURL))
+  "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+-}}
+{{- if $hasCustomImage }}{{ $article = merge $article (dict "image" $image) }}{{ end }}
+<script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
 <meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05-07:00" }}">
 <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
 <meta property="article:author" content="{{ .Site.Params.name | default .Site.Title }}">

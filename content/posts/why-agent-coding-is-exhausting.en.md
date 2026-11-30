@@ -1,6 +1,7 @@
 ---
 title: "Why Coding with Agents Is Exhausting"
 date: 2026-10-23T23:12:36+08:00
+lastmod: 2026-11-08T15:11:31+08:00
 draft: false
 description: "Why does an afternoon with a coding agent leave me exhausted? Repeating Git instructions and clarifying requirements led me to build Pot, then archive it and rethink how to give agents the context behind my decisions."
 ---
