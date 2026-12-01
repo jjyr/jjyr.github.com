@@ -18,9 +18,13 @@ def validate():
     if check_pairs(Path.cwd()):
         raise SystemExit(1)
     for path in originals():
-        for version in (path, english(path)):
-            if not (Post(version).fields.get("description") or "").strip():
+        zh_post = Post(path)
+        en_post = Post(english(path))
+        for version, post in ((path, zh_post), (english(path), en_post)):
+            if not (post.fields.get("description") or "").strip():
                 raise SystemExit(f"{version}: missing description. Run git publish.")
+        if bool(zh_post.fields.get("draft")) != bool(en_post.fields.get("draft")):
+            raise SystemExit(f"{english(path)}: draft mismatch with {path}. Run git publish.")
     for path in changed(os.environ.get("BLOG_BASE", "HEAD"), "content/posts"):
         if path.name.endswith(".en.md") and not path.name.startswith("_index."):
             post = Post(path)

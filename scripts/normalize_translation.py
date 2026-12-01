@@ -21,6 +21,28 @@ _PROTECTED = re.compile(
 )
 
 
+_EM_DASH = re.compile(r"([ \t]*)—+([ \t]*)")
+
+
+def _replace_em_dashes(full_text: str, seg_start: int, seg_end: int) -> str:
+    segment = full_text[seg_start:seg_end]
+    if "—" not in segment:
+        return segment
+
+    def repl(match: re.Match[str]) -> str:
+        before_space, after_space = match.group(1), match.group(2)
+        abs_start = seg_start + match.start()
+        abs_end = seg_start + match.end()
+        prev_char = full_text[abs_start - 1] if abs_start > 0 else ""
+        next_char = full_text[abs_end] if abs_end < len(full_text) else ""
+        trailing = not next_char or next_char in "\r\n)]}\"'.,!?;:"
+        left = before_space or ("" if trailing or not prev_char or prev_char in " \t\r\n([{\"'*" else " ")
+        right = after_space or ("" if trailing or next_char in " \t" else " ")
+        return f"{left}-{right}"
+
+    return _EM_DASH.sub(repl, segment)
+
+
 def normalize_translation(text: str) -> str:
     if "—" not in text:
         return text
@@ -28,10 +50,10 @@ def normalize_translation(text: str) -> str:
     parts = []
     start = 0
     for literal in _PROTECTED.finditer(text):
-        parts.append(text[start:literal.start()].replace("—", "-"))
+        parts.append(_replace_em_dashes(text, start, literal.start()))
         parts.append(literal.group())
         start = literal.end()
-    parts.append(text[start:].replace("—", "-"))
+    parts.append(_replace_em_dashes(text, start, len(text)))
     return "".join(parts)
 
 

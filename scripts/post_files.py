@@ -24,25 +24,46 @@ class Post:
         self.body = source[match.end():]
         self.fields = yaml.safe_load(self.header) or {}
 
-    def set(self, key: str, value: str):
-        if self.fields.get(key) == value:
-            return
-        # JSON strings are valid YAML and safely quote colons, quotes and backslashes.
-        scalar = json.dumps(value, ensure_ascii=False)
+    def raw_scalar(self, key: str) -> str | None:
+        node = yaml.compose(self.header)
+        for name, old in node.value if node else []:
+            if name.value == key:
+                return self.header[old.start_mark.index:old.end_mark.index].rstrip("\r\n")
+        return None
+
+    def set_raw(self, key: str, scalar: str) -> bool:
+        if self.raw_scalar(key) == scalar:
+            return False
         newline = "\r\n" if self.prefix.endswith("\r\n") else "\n"
         node = yaml.compose(self.header)
         for name, old in node.value if node else []:
             if name.value == key:
                 start, end = old.start_mark.index, old.end_mark.index
+                replacement = scalar
                 if self.header[start:end].endswith("\n"):
-                    scalar += newline
+                    replacement += newline
                 if start and self.header[start - 1] == ":":
-                    scalar = " " + scalar
-                self.header = self.header[:start] + scalar + self.header[end:]
+                    replacement = " " + replacement
+                self.header = self.header[:start] + replacement + self.header[end:]
                 break
         else:
             self.header += f"{key}: {scalar}{newline}"
-        self.fields[key] = value
+        self.fields = yaml.safe_load(self.header) or {}
+        return True
+
+    def sync_from(self, source: Post, keys: tuple[str, ...] = ("date", "draft")) -> bool:
+        changed = False
+        for key in keys:
+            raw = source.raw_scalar(key)
+            if raw is not None and self.set_raw(key, raw):
+                changed = True
+        return changed
+
+    def set(self, key: str, value: str):
+        if self.fields.get(key) == value:
+            return
+        # JSON strings are valid YAML and safely quote colons, quotes and backslashes.
+        self.set_raw(key, json.dumps(value, ensure_ascii=False))
 
     def save(self, target: Path | None = None):
         target = target or self.path

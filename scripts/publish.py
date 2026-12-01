@@ -13,7 +13,7 @@ from pathlib import Path
 from changed_files import changed
 from normalize_translation import normalize_post
 from optimize_images import optimize
-from post_files import originals
+from post_files import english, originals
 from summarize import summarize
 from translate import configured_model, translate_file
 from validate import validate
@@ -39,9 +39,16 @@ def snapshot(revision):
 
 def prepare(base):
     model = configured_model()
-    for path in originals():
+    changed_content = set(changed(base, "content"))
+    post_paths = set(originals())
+    for path in sorted(post_paths):
         summarize(path, model)
-        translate_file(path, os.environ.get("BLOG_AGY"), model)
+        stale = path in changed_content and english(path) not in changed_content
+        translate_file(path, os.environ.get("BLOG_AGY"), model, force=stale)
+    for path in sorted(p for p in Path("content").rglob("*.md")
+                       if not p.name.endswith(".en.md") and p not in post_paths):
+        stale = path in changed_content and english(path) not in changed_content
+        translate_file(path, os.environ.get("BLOG_AGY"), model, force=stale)
     for path in changed(base, "content/posts"):
         if path.name.endswith(".en.md") and not path.name.startswith("_index."):
             normalize_post(path)
@@ -71,7 +78,7 @@ def publish():
         base = empty_tree()
     with snapshot(head):
         prepare(base)
-        git("add", "--", "content/posts", "static/images")
+        git("add", "--", "content", "static/images")
         if git("diff", "--cached", "--name-only"):
             git("commit", "-m", "Prepare blog content for publication")
         prepared = git("rev-parse", "HEAD")

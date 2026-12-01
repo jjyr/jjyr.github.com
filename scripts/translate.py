@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -22,6 +23,8 @@ from pathlib import Path
 from post_files import Post, english
 
 from normalize_translation import normalize_translation
+
+DEFAULT_TIMEOUT_SECONDS = int(os.getenv("BLOG_AGY_TIMEOUT", "300"))
 
 
 def find_agy_binary(custom_path: str | None = None) -> str:
@@ -44,13 +47,16 @@ def configured_model():
     return os.getenv("BLOG_AI_MODEL") or value.stdout.strip() or None
 
 
-def call_agy(prompt: str, agy_path: str, model: str | None = None) -> str:
+def call_agy(prompt: str, agy_path: str, model: str | None = None, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> str:
     cmd = [agy_path, "--disable-slash-commands", "-p", prompt]
     if model:
         cmd.extend(["--model", model])
 
     with tempfile.TemporaryDirectory() as workspace:
-        res = subprocess.run(cmd, capture_output=True, text=True, cwd=workspace)
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, cwd=workspace, timeout=timeout)
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f"agy CLI timed out after {timeout}s") from exc
     if res.returncode != 0:
         raise RuntimeError(f"agy CLI failed with code {res.returncode}:\n{res.stderr}\n{res.stdout}")
 
@@ -61,45 +67,74 @@ def call_agy(prompt: str, agy_path: str, model: str | None = None) -> str:
 
 def strip_markdown_fence(text: str) -> str:
     text = text.strip()
-    # If the LLM wrapped the entire response in ```markdown ... ``` or ``` ... ```
-    if text.startswith("```"):
-        first_line_end = text.find("\n")
-        if first_line_end != -1 and text.endswith("```"):
-            inner = text[first_line_end + 1 : -3].strip()
-            return inner
+    # Only strip an outer ```markdown / ```md wrapper (or a single wrapping fence with no inner fences).
+    lines = text.splitlines()
+    if len(lines) >= 2 and lines[0].startswith("```") and lines[-1].strip() == "```":
+        lang = lines[0][3:].strip().lower()
+        inner_lines = lines[1:-1]
+        if lang in ("markdown", "md") or not any(line.lstrip().startswith("```") for line in inner_lines):
+            return "\n".join(inner_lines).strip()
     return text
 
 
-def translate_title(title: str, agy_path: str, model: str | None = None) -> str:
+def _extract_tag(raw: str, tag: str) -> str:
+    match = re.search(rf"<{tag}>(.*?)</{tag}>", raw, re.DOTALL)
+    if not match:
+        raise RuntimeError(f"Translation response missing <{tag}>...</{tag}> block:\n{raw[:500]}")
+    return match.group(1).strip()
+
+
+def translate_article(
+    title: str | None,
+    description: str | None,
+    body: str,
+    agy_path: str,
+    model: str | None = None,
+) -> tuple[str | None, str | None, str]:
+    sections: list[str] = []
+    expected_tags: list[str] = []
+    if title:
+        sections.append(f"<source_title>\n{title}\n</source_title>")
+        expected_tags.append("<translated_title>...</translated_title>")
+    if description:
+        sections.append(f"<source_description>\n{description}\n</source_description>")
+        expected_tags.append("<translated_description>...</translated_description>")
+    if body.strip():
+        sections.append(f"<source_body>\n{body.strip()}\n</source_body>")
+        expected_tags.append("<translated_body>...</translated_body>")
+
+    if not sections:
+        return None, None, ""
+
     prompt = (
-        "Translate the following blog post title from Chinese to English.\n"
-        "Output ONLY the translated title text. Do not include quotes, markdown formatting, or explanations.\n\n"
-        f"Title: {title}"
+        "You are a technical translator.\n"
+        "Translate the following Chinese blog post into natural, idiomatic English as a coherent whole "
+        "so terminology stays consistent across the title, description, and body.\n\n"
+        "RULES:\n"
+        "1. Preserve the author's tone, voice, and concise personal-blog style.\n"
+        "2. Stay strictly faithful to the original meaning; do not add, omit, or embellish ideas.\n"
+        "3. Keep proper nouns, project names, and existing English technical terms as written; if the title is already in English, keep it unchanged.\n"
+        "4. For well-known quotes or wordplay, use the standard English wording and preserve the pun.\n"
+        "5. DO NOT translate code blocks (```...```) or inline code (`...`). Keep code, ASCII diagrams, and commands untouched.\n"
+        "6. For Markdown links [text](url), translate only the link text and never modify the URL, HTML tags, image paths, or Markdown structure.\n"
+        "7. Avoid em dashes (—); use commas, parentheses, or spaced hyphens ( - ) instead.\n"
+        "8. Output ONLY the following XML blocks in order, with no preamble, commentary, or outer code fence:\n"
+        + "\n".join(f"   - {tag}" for tag in expected_tags)
+        + "\n\n"
+        + "\n\n".join(sections)
     )
-    translated = call_agy(prompt, agy_path, model)
-    # Strip any extra quotes or backticks
-    translated = translated.strip('"`\' \n\r')
-    return translated
 
-
-def translate_body(body: str, agy_path: str, model: str | None = None) -> str:
-    if not body.strip():
-        return ""
-
-    prompt = (
-        "You are a professional technical translator and writer.\n"
-        "Translate the following Markdown content from Chinese to English.\n\n"
-        "CRITICAL RULES:\n"
-        "1. Translate all Chinese prose, headings, and explanations accurately and idiomatically into English.\n"
-        "2. DO NOT translate code blocks (```...```) or inline code (`...`). Keep code and commands completely untouched.\n"
-        "3. For Markdown links [text](url), translate the link text, but DO NOT modify the URL.\n"
-        "4. DO NOT translate HTML tags, image paths, or markdown formatting.\n"
-        "5. Output ONLY the translated Markdown. Do not include any greeting, preamble, commentary, or outer markdown wrapper around the entire document.\n\n"
-        "Content:\n"
-        f"{body}"
-    )
     raw_res = call_agy(prompt, agy_path, model)
-    return strip_markdown_fence(raw_res)
+    out_title = None
+    out_description = None
+    out_body = ""
+    if title:
+        out_title = _extract_tag(raw_res, "translated_title").strip('"`\' \n\r')
+    if description:
+        out_description = " ".join(_extract_tag(raw_res, "translated_description").split())
+    if body.strip():
+        out_body = strip_markdown_fence(_extract_tag(raw_res, "translated_body"))
+    return out_title, out_description, out_body
 
 
 def translate_file(path: Path, agy_path=None, model=None, force=False, summary_only=False):
@@ -111,26 +146,36 @@ def translate_file(path: Path, agy_path=None, model=None, force=False, summary_o
     if summary_only and not target.exists():
         raise ValueError(f"{target}: translate the article before its description")
     output = Post(target) if target.exists() else Post(path)
+    meta_changed = output.sync_from(source, ("date", "draft"))
     description = (source.fields.get("description") or "").strip()
-    translate_description = description and (
-        not target.exists() or not (output.fields.get("description") or "").strip()
-        or (force and summary_only)
+    translate_description = bool(description) and (
+        not target.exists()
+        or not (output.fields.get("description") or "").strip()
+        or force
     )
     if not new_body and not translate_description:
+        if meta_changed:
+            output.save(target)
         return
     binary = find_agy_binary(agy_path)
     if new_body:
         if not model and not path.name.startswith("_index"):
             raise ValueError("Set BLOG_AI_MODEL or pass --model to credit the translation")
-        if source.fields.get("title"):
-            title = translate_title(str(source.fields["title"]), binary, model)
-            output.set("title", normalize_translation(title))
-        body = translate_body(source.body, binary, model)
-        output.body = "\n" + normalize_translation(body) + "\n"
+        src_title = str(source.fields["title"]) if source.fields.get("title") else None
+        src_desc = description if translate_description else None
+        out_title, out_desc, out_body = translate_article(src_title, src_desc, source.body, binary, model)
+        if out_title is not None:
+            output.set("title", normalize_translation(out_title))
+        if out_desc is not None:
+            output.set("description", normalize_translation(out_desc))
+        output.body = "\n" + normalize_translation(out_body) + "\n" if out_body else "\n"
         if model:
             output.set("translation_model", model)
-    if translate_description:
-        prompt = "Translate this Chinese article summary into English. Return only its plain text.\n\n" + description
+    elif translate_description:
+        prompt = (
+            "Translate this Chinese article summary into English. "
+            "Use plain text only, without quotes or em dashes (—).\n\n" + description
+        )
         summary = " ".join(call_agy(prompt, binary, model).split())
         output.set("description", normalize_translation(summary))
     output.save(target)
