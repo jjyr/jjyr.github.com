@@ -1,66 +1,65 @@
 ---
-title: "Interest, Common Sense, and Reading"
+title: "Interest Rates, Common Sense, and Reading"
 date: 2026-06-30T15:48:36+08:00
 draft: false
-description: "After reading a history of interest rates, I could recall a few stories. How much of the book would shape my judgment? I explore how putting an idea to work helps it become common sense."
+description: "After a book on interest rates, only a few stories stuck. Reading has a conversion rate: only what we practice turns into compounding common sense."
+translation_model: "gemini-4-neon-medium"
 ---
 
-Perhaps reading also requires introducing a conversion rate. Many books are interesting when you read them, but they are easy to forget afterward or fail to crystallize into deeper mental models.
+Maybe we should think about reading in terms of a conversion rate. Plenty of books are interesting while I'm reading them, yet I forget most of them soon after, or they never really turn into deeper thinking.
 
-For example, I recently read Edward Chancellor's *The Price of Time*, which recounts the history of interest rates. What stuck with me was that in ancient Greece and Rome, before coinage was invented, trade relied on barter; yet money was not a wholly independent invention. Even before formal currency emerged, concepts like interest rates already existed. Intriguingly, borrowing rates varied drastically across different commodities. In ancient Greece, borrowing wheat carried an astonishing 33% interest rate. The book provides an explanation: grain was borrowed primarily during acute shortages or crop failures-times when people faced starvation. Facing hunger, borrowers were willing to accept 33%, which naturally made it costly. Once the emergency passed and the next harvest arrived, plummeting grain prices allowed borrowers to repay the interest. Such exorbitant rates compensated lenders for steep price volatility. There was another factor: whenever a new Greek ruler took power, much like imperial amnesties in ancient China, aristocrats loved being generous with other people's wealth, decreeing general debt cancellations. To hedge against the risk of political jubilee, lenders naturally baked a risk premium into baseline interest rates.
+Take *The Price of Time*, a book on the history of interest rates that I read recently. What stuck with me is that in ancient Greece and Rome, before money was invented, people bartered - yet money wasn't some completely separate invention. Even without currency, concepts like interest rates already existed, and interestingly, each commodity had its own borrowing rate. In ancient Greece, the interest rate on wheat loans was a staggering 33%. The book explains why: people only borrowed grain in emergencies, and harvests were cyclical. When food was scarce, people could starve, so they were willing to pay 33% just to get by. Later, once a good harvest brought wheat prices back down, they would pay back the loan with interest. That steep rate was essentially there to offset grain price swings. There was another reason too. Just like Chinese emperors declaring a general amnesty, Greek rulers liked being generous with other people's money - whenever a new king took the throne, he would proclaim an amnesty and wipe out private debts. To protect themselves against that risk, lenders naturally pushed rates even higher.
 
-What was intended as debt relief for the common people morphed into a default risk that lenders had to price in, driving interest rates higher. A spectacle staged by the aristocracy to win popular favor ended up making survival even harder for ordinary citizens-who likely remained grateful nonetheless. To me, economics is most fascinating when revealing these warped causal loops, much like a thriller film where discovering the underlying cause leaves you reflective.
+Amnesty was meant to ease the burden on ordinary people, yet lenders had to price it in as a risk, which pushed interest rates even higher. The nobles put on a show to win popular support, only to make life harder for commoners - who probably felt grateful for it anyway. That kind of twisted cause-and-effect is what I love most about economics - like a mystery movie where seeing how everything connects leaves you shaking your head.
 
-The book also recounts the story of John Law. As a close confidant of the French Regent, Law leveraged royal power to experiment with his financial theories, establishing the Banque Royale, issuing fiat paper currency, and artificially suppressing interest rates. This triggered an epic speculative bubble. An insightful detail is how low domestic rates triggered capital flight: depressed yields across France prompted capital to flee toward higher-yielding European jurisdictions and across the Atlantic into the Americas. This unfolded in the 18th century, yet it describes 21st-century macro dynamics with uncanny accuracy.
+The book also tells the story of John Law. He was close with the Regent of France, so he used that backing to test out his financial ideas: he set up the Royal Bank, pushed paper currency into circulation, and kept interest rates low. That sparked an investment bubble. What caught my eye was the book's explanation of capital flight under low rates. Because rates were kept low, money flowed out to higher-yielding places - huge sums left France for other European countries with higher rates, and even all the way to the Americas. It's a 17th-century story, yet it still explains what we see in the 21st century.
 
-The lesson of the book is that time has a price: interest. Reinvesting accumulated interest yields compounding-a phenomenon humans have practiced since antiquity.
+The book's core point is that time has a price - interest - and reinvesting that interest gives us compounding, something humans have had since ancient times.
 
-Recently, I began thinking about compounding in the context of reading. Accumulating knowledge can also generate compound returns. Yet when reading, we retain only a fraction of what we consume. From *The Price of Time*, I primarily recall those two anecdotes. They might prove mildly useful-if someone asks about ancient Greek grain loans, I can readily quote 33%-but the vast majority of the book faded. In my experience, we only retain knowledge that intersects directly with our personal experiences and innate curiosity.
+Lately, that got me thinking about compounding in reading. Accumulating knowledge can compound too, except we don't remember everything we read. Only a fraction stays with us. From this whole book, I basically only remember those two anecdotes. Maybe they'll come in handy - if someone asks about wheat interest rates in ancient Greece, I can blurt out "33%" - but most of the book is already gone. In my experience, only the parts that connect to my own life and interests actually stick.
 
-Hence, reading has a conversion funnel:
-
-```
-Books * Curiosity => Retained Knowledge
-```
-
-This filtered knowledge represents potentially useful insight. Yet whether it is ever applied (such as calculating ancient Greek wheat rates) faces another hurdle: can it connect with real-world practice?
+So reading has a conversion rate too:
 
 ```
-Books * Curiosity * Practice => Actionable Knowledge
+Books * Interest => Knowledge we notice
 ```
 
-Thus, the actual conversion rate of reading is extraordinarily low. Most content never captures our attention, and the small portion that does is rarely put into practice.
-
-This realization struck me after reading Colin Huang’s public essays. His writings contain profound reflections that command admiration (though I credit fate for letting me read them late; had I read them earlier, I would have lost far more money on PDD stock). Huang frequently cites Bertrand Russell's *The Conquest of Happiness*. It is evident that he reads deeply and integrates insights with lived experience. Once PDD's share price recovers, I plan to write an essay on my takeaways; writing it now would sound like the rationalizations of a trapped bagholder, so I will wait for a rebound.
-
-Huang's reflections on Russell’s work-specifically his synthesis of common sense and anxiety-made me realize that although I read the same book years ago, my personal application and synthesis were virtually zero. I had merely turned the pages without retaining the substance. Re-reading Russell felt like a slap in the face. Russell warned against reading for vanity: reading solely to log a review or check off a "read" milestone means reading to show off and soothe personal anxiety, not out of authentic curiosity. No wonder nothing useful stuck.
-
-Huang distilled the essence of *The Conquest of Happiness* into one maxim: *respect common sense*. I agree. Most human disappointment and anxiety stem from defying common sense. In a bull market, everyone fancies themselves an investing genius; novices recklessly add leverage-classic symptoms of disregarding common sense.
-
-Common sense must be deliberately cultivated. Absorbing fundamental common sense from reading represents true knowledge accumulation; even if sparse, this baseline common sense is what actually generates compounding returns. Russell's advice to "respect common sense" is conspicuously absent from many people’s mental models. By reading and continuously sharpening our judgment, this knowledge integrates into every decision we make.
+That slice has already been filtered down to useful material. Still, there is another hurdle before it actually gets used (unlike trivia about ancient Greek wheat rates): whether it connects to real-life experience.
 
 ```
-Books * Curiosity * Practice * Common Sense => Compounding Knowledge
+Books * Interest * Practice => Knowledge that works
 ```
 
-"Common sense," in a literal sense, is knowledge readily accessible for everyday decision-making. Consider a concrete example:
+In practice, the conversion rate of reading is painfully low. Most of what we read never even grabs our attention, and even when something does, we rarely put it into practice.
 
-In Philip Fisher’s *Common Stocks and Uncommon Profits*, there is an explicit chapter arguing that one should boldly buy equities during wartime. Fisher’s thesis is straightforward: war is inherently bearish for fiat currency, making the hoarding of cash during conflict foolish. Investors should steadily accumulate quality equities during wartime, anticipating that markets typically rebound vigorously once hostilities cease.
+This hit me after I recently read Colin Huang's WeChat essays. His writing is packed with thoughtful ideas, and I really came to admire him (though thank goodness fate had me read them late - if I'd read them earlier, I would have lost even more money on PDD). He frequently cites Bertrand Russell's *The Conquest of Happiness*, and it's clear he reads deeply and applies what he reads to his own experience. I'll write up my thesis on PDD once the stock goes back up. Writing it now would just sound like bagholder wishful thinking, so I'll wait.
 
-Regrettably, though I had read the book, I had zero recollection of that chapter, causing me to miss the market opportunities during the US-Iran geopolitical conflict. The insight had failed to spark my curiosity on first reading, and thus never transformed into intuitive common sense.
+Seeing how Colin Huang distilled and analyzed Russell's ideas on common sense and anxiety made me realize something uncomfortable. I had read *The Conquest of Happiness* a few years ago, yet my takeaway and practice from it were literally zero. I had just moved my eyes over the pages and retained nothing. Rereading it felt like Russell was slapping me right in the face - especially the part about reading to show off. If I only read so I can leave a review or mark a book as "finished," then I'm reading for vanity and to soothe my own anxiety, not out of genuine interest. No wonder nothing useful sticks.
 
-Books do not yield value as easily as we imagine. Reading does not inherently compound; only knowledge rigorously distilled into "common sense" yields compound returns.
+Colin Huang sums up the core of *The Conquest of Happiness* as respecting common sense. I agree with that. A lot of our disappointment and anxiety comes from ignoring common sense - like how in a bull market everyone suddenly thinks they're a stock-picking genius, talking big and piling on leverage even when they don't know how to trade. All of that is just ignoring common sense.
 
-This reminds me of modern Large Language Models. An LLM ingests the entirety of internet knowledge, having scanned nearly every digitized book in existence. In theory, it possesses boundless intelligence-yet it cannot inherently determine how to apply that knowledge.
-
-While an LLM understands computer science fundamentals and programming paradigms, it lacks innate purpose when writing code. It requires human direction to marshal the right knowledge to accomplish a task. Modern coding agents focus heavily on training or prompting models to adopt adaptive problem-solving behaviors. Developers are essentially teaching the LLM how to utilize its knowledge. The prompts, agent harnesses, and evaluation frameworks accumulated by developers function precisely like "common sense," continuously compounding within the agent's development loop.
-
-Returning to the formula:
+Common sense has to be cultivated too. To me, pulling even a few pieces of common sense out of a book means I've genuinely built knowledge from it. Even if the total amount is small, that "common sense" is the part that actually compounds. Take "respecting common sense" from *The Conquest of Happiness* - for a lot of people, that isn't even part of their common sense. By reading and deliberately building up our own stock of common sense, those ideas start shaping every decision and judgment we make.
 
 ```
-Books * Curiosity * Practice * Common Sense => Compounding Knowledge
+Books * Interest * Practice * Common Sense => Compounding knowledge
 ```
 
-Life is finite; we cannot read every book. As Russell noted, we should read what genuinely interests us, not read to impress others. Since curiosity is bounded, maximizing "compounding knowledge" requires focusing our energy on "practice" and "common sense." Rather than racing through more volumes, we are better served curating the ideas that truly captivate us, consciously practicing them in reality, and extracting durable common sense.
+Literally speaking, "common sense" is knowledge we can draw on at any moment. Here is a more concrete example of why an idea only pays off once it becomes common sense.
 
-LLMs govern the knowledge base; humans understand how to apply it.
+In Philip Fisher's *Common Stocks and Uncommon Profits*, there is a whole section on having the courage to buy stocks during wartime. His reasoning is simple: war is always bad for cash, so selling stocks for cash during a war is foolish. Instead, we should keep buying stocks through the conflict; once the war ends, the market usually rebounds quickly, and that's where the gains come from.
+
+Too bad I'd actually read that book, yet had zero memory of that chapter, so I missed the market during the US-Iran conflict. The idea just didn't catch my interest the first time around, let alone sink in as common sense.
+
+All these examples point to the same thing: knowledge from books isn't nearly as easy to absorb and apply as we think. Reading books doesn't automatically compound; only the "common sense" that survives layer after layer of filtering does.
+
+This actually reminds me of today's LLMs. An LLM has absorbed everything on the internet and read every digitized book. In theory, it should be brilliant, yet it doesn't know how to put that knowledge to use. Even though an LLM knows all of computer science and every programming paradigm, it doesn't really know how to write code on its own - someone has to direct it so it brings the right knowledge to bear on the task. The coding agents we see today mostly rely on training or prompts to nudge the LLM toward more adaptive ways of writing code. In other words, the developers behind these coding agents are teaching the LLM how to use what it knows. And the prompts, agent harnesses, and training frameworks those developers build up over time act just like "common sense," compounding as the agent itself evolves.
+
+Coming back to the formula:
+
+```
+Books * Interest * Practice * Common Sense => Compounding knowledge
+```
+
+Life is short - I'll never read every book out there. And as Russell says in *The Conquest of Happiness*, we should read what interests us, not read to show off. Since my own interests are finite too, the only way to grow "compounding knowledge" is to put more effort into "practice" and "common sense." Rather than spending more time tearing through more books, I'm better off organizing the parts I've already read and found interesting, deliberately putting them into practice, and distilling "common sense" from them.
+
+LLMs hold the knowledge; humans know how to use it.

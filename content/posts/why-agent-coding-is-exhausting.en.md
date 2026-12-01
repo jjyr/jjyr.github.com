@@ -1,91 +1,94 @@
 ---
-title: "Why Coding with Agents Is Exhausting"
+title: "Why Does Coding with Agents Leave Me So Exhausted?"
 date: 2026-10-23T23:12:36+08:00
 lastmod: 2026-11-08T15:11:31+08:00
 draft: false
-description: "Why does an afternoon with a coding agent leave me exhausted? Repeating Git instructions and clarifying requirements led me to build Pot, then archive it and rethink how to give agents the context behind my decisions."
+description: "Why does coding with agents leave me drained? I look at workflow friction, building Pot, and why I archived it to focus on passing human context."
+translation_model: "gemini-4-neon-medium"
 ---
 
-> **Update (2026-11-08)**: My thinking about Pot and assistant-style AI has changed. Pot is now archived. See the Postscript at the end.
+> **Update (2026-11-08)**: My thinking on Pot and assistant-style AI has changed, and Pot is now archived. See the postscript at the end for details.
 
-Why coding with agents is exhausting?
+Why does coding with agents leave me so exhausted?
 
-I often see people complain about this, and my own experience is similar. After an afternoon of working with a coding agent, I frequently feel exhausted, with little to show for it.
+I see people complaining about this all the time, and it matches my own experience. I'll spend an entire afternoon working with a coding agent, end up completely drained, and have surprisingly little to show for it.
 
-In this post, I want to share my thoughts, along with [Pot](https://pot.jjylab.com/), an open-source AI assistant I built while exploring this problem.
+In this post, I'll share my thoughts on why this happens, along with [Pot](https://pot.jjylab.com/), an open-source AI assistant I built while exploring the problem.
 
-### There Are Always Small, Repetitive Preferences to Explain to the AI
+*Let me start with the bluntest, most direct explanation of why.*
 
-For example, I ask the AI to develop in a separate worktree and branch, sync the main branch with upstream before starting, and open a PR after testing.
+### Constantly repeating the same small workflow habits
 
-Codex can remember these requirements and follow the same workflow by default next time. But when I switch conversations, or after context compaction, it sometimes fails to follow those habits automatically. Codex now includes creating a new worktree in its workflow for starting a conversation, which solves that particular problem. Other details still need to be spelled out in each conversation.
+For example, I ask the AI to work in a separate worktree and branch, sync the main branch with upstream before starting, and open a PR after running tests.
 
-A human might need only a few seconds to handle each of these details, but repeating them over and over consumes mental energy and becomes frustrating.
+Codex can remember this and follow the workflow by default next time. Still, when switching sessions or after context compaction, there's always a chance it forgets. Codex now builds creating a new worktree right into its session startup flow, which solves that specific piece, but I still have to spell out the rest of the details in every new session.
 
-Gradually adding instructions for specific scenarios to AGENTS.md can solve this kind of problem. For projects that aren't my own, though, editing AGENTS.md isn't always convenient, and I haven't found a particularly good alternative yet.
+A human could handle these little things in a few seconds, but repeating them over and over drains my energy and quickly gets frustrating.
 
-### The Requirements Aren't Aligned
+Gradually writing down explicit instructions for specific scenarios in AGENTS.md helps with this. For projects that aren't mine, though, where I can't just edit AGENTS.md, I haven't found a great solution yet.
 
-Everyone interprets requirements differently, depending on their taste, knowledge, and what they have been thinking about recently. A familiar joke from a few years ago was the boss and designer talking past each other, with the boss standing behind the designer and directing them to move a button two pixels to the left.
-Doesn't that sound a lot like directing an AI today? We still end up having to align with the AI on the details.
+### Misaligned requirements
 
-My way of handling this is to align on concepts before starting, reducing the need to align on individual details.
+Everyone interprets requirements a little differently, shaped by their own taste, knowledge, and whatever they've been thinking about lately. A few years ago, there was a running joke about bosses and designers talking past each other, with the boss hovering over the designer's shoulder saying, "Move that button two pixels to the left."
+Looking at it now, isn't that basically what directing an AI feels like? In the end, we still have to align with the AI on the details.
 
-For example, when working on the agent connection system and context, I use Codex as a reference, combine that with my own requirements, and ask the agent to generate an ASCII architecture diagram. We then align using the diagram.
+My way of dealing with this is to align only at the conceptual level beforehand and cut down on aligning every tiny detail.
 
-For UI development, this is even easier: I can ask the agent to reference the interface of a specific app. (Please spare me the moral judgment. AI itself was trained on countless pieces of data without copyright permission. If your goal is to build something based on your own ideas, I don't think you need to feel guilty about it.)
+For instance, when building the agent connection system and context layer, I just pointed the agent to Codex alongside my own requirements and had it generate an ASCII architecture diagram. Then we aligned on the diagram.
 
-### It Can't Generate the Code I Want
+For UI work, it's even easier: I can just tell the agent to reference a specific app's interface (no moral lecturing here - AI is already trained on mountains of uncopyrighted data anyway, and if the goal is to build something around an original idea, I don't think there's any need to feel guilty about it).
 
-The best way to deal with this is to stop insisting on the details of the code.
+### Not getting the code I actually want
 
-For Pot, I first align on an architecture diagram, then let the AI generate the implementation and automatically open a PR with an ASCII diagram of the implementation and UI screenshots. This lets me assess whether the implementation is heading in the right direction and whether the UI is what I want just by reading the PR description. If the architecture diagram looks fine, I merge it, occasionally glancing at the code. If there are issues with the details, I ask the AI to explain and revise them.
+The best way to deal with this is to stop obsessing over code details.
 
-![An AI-generated PR with an architecture diagram and before-and-after UI screenshots](/images/ai-pr-changes.png)
+When building Pot, I'd first align on an architecture diagram, then let the AI write the code and automatically open a PR with an ASCII diagram of the actual implementation and UI screenshots. That way, I could tell from the PR description alone whether the high-level direction was right and whether the UI looked the way I wanted. If the architecture looked fine, I'd just merge it and only skim the code occasionally. If something looked off in the details, I'd ask the AI to explain and fix it.
 
-These methods work well for personal projects. For company projects that require higher code quality, I don't have a particularly good solution; people still need to review the code manually.
+![An AI-opened PR with an architecture diagram and before/after UI screenshots](/images/ai-pr-changes.png)
 
-As for improving code quality, the answer is to wait for a newer model and have it refactor the code.
+This works great for personal projects. For company codebases where code quality really matters, there's no great shortcut - a human still has to review the code.
 
-### The Pot AI Assistant
+As for how to improve the code quality later? Just wait for a newer model to drop and have it refactor everything.
 
-> This section reflects my thinking at the time of writing. I have since abandoned this direction; see the postscript at the end.
+### Pot AI Assistant
 
-I would summarize the core approach to these problems in two points:
+> This section reflects my thinking when I first wrote the post. I've since dropped this direction; see the postscript at the end.
 
-1. Keep human involvement at a high level. Intervene as little as possible, give up trying to control every detail, and focus on results. The more details you control, the less efficient you become.
-2. Let the agent gradually learn to handle things according to the user's preferences. Every additional thing the agent can handle improves the user's efficiency a little.
+I boiled my approach to these problems down to two core ideas:
 
-All of these problems can be addressed with any agent or harness, but I wanted to build an AI assistant from my own perspective. These two ideas are at the heart of Pot's design.
+1. Keep human involvement at a high level. Stay hands-off whenever possible, stop micromanaging every detail (the more details I control, the slower everything gets), and focus only on the outcomes.
+2. Let agents gradually learn to handle things according to my preferences. The more an agent can take off my plate, the more productive I become.
 
-At the moment, I think an assistant-style AI is a good solution. Chat is an asynchronous form of communication, which makes it well suited to staying quiet when the user doesn't need to intervene.
-An assistant also naturally has an ongoing conversation, where instructions about the user's habits can accumulate, and a memory system can more easily extract user preferences from those conversations.
+In theory, any agent or harness could solve these problems, but I wanted to build an AI assistant from my own perspective. Pot was designed around those two principles.
 
-The assistant format also suits automation. One of the classic use cases since the OpenClaw days was gathering the latest news on a schedule.
-Pot was designed with this scenario in mind too. For example:
+At the time, I thought assistant-style AI was the right fit. Chat is asynchronous, which makes it easy to stay out of the way when no human input is needed.
+Assistants also run in persistent conversations by nature, so instructions and habits accumulate naturally, and a memory system can easily pull user preferences out of the chat history.
 
-We can create an assistant dedicated to operating a project, have it inspect production service logs for anomalies every day, automatically open issues, and launch multiple tasks to investigate those issues, fix them, and open PRs. Another development assistant can then review and merge them automatically, and deploy the updates. Pot connects communication between assistants, scheduled tasks, and external GitHub notifications, so assistants can decide what to do based on their instructions.
+The assistant format also fits automation well. Going back to the OpenClaw era, the classic use case was scheduling an assistant to pull together the latest news.
+Pot was built with this kind of workflow front and center. For example:
 
-Notice that we are using several different assistants. Each maintains its own ongoing conversation, so user instructions and habits accumulate in that conversation's memory. Since each assistant is responsible for just one scenario, its context should, in theory, be more useful for that scenario without accumulating lots of unrelated material.
+We could spin up an ops assistant for a project and have it check production logs every day for anomalies, automatically file issues, and kick off multiple tasks to investigate, fix them, and open PRs. Then a separate dev assistant could review the PRs, auto-merge them, and deploy the updates. Pot wired together assistant-to-assistant messaging, scheduled jobs, and external Github notifications, so each assistant could decide what to do based on its instructions.
 
-![Multiple assistants in Pot, with assistants delegating requests to background tasks](/images/ai-tasks.png)
+Notice that we're using several different assistants here. Each one maintains its own long-running conversation, so instructions and habits settle into its session memory. Because each assistant only owns a single domain, its context stays focused and useful instead of filling up with unrelated noise.
 
-Pot was inspired by ChatGPT Dot. Dot made me realize that today's models can already support AI assistants that are more useful than those from the OpenClaw days. Maybe we're back to running our own AI assistants again.
+![Multiple assistants in Pot delegating requests to background tasks](/images/ai-tasks.png)
 
-To avoid exhausting ourselves, we might as well train an AI assistant to hold the whip for us.
+The spark for Pot came from ChatGPT Dot. Dot made me realize current models can power much more capable AI assistants than what we had in the OpenClaw days. Maybe we're heading back to that era of raising our own assistants.
+
+To avoid burning out, we can train an AI assistant to crack the whip for us.
 
 ![AI Assistant](/images/ai-assistant.png)
 
 ### Postscript (2026-11-08)
 
-After writing this post, I forced myself to develop with assistant-style agents, and my thinking changed. Here are two tweets I posted (translated from the original Chinese):
+After writing this post, I forced myself to actually build with assistant-style agents, and my mind completely changed. Here are two tweets I posted about it:
 
-> I forced myself to develop with assistant-style agents for two weeks (Dot and Pot, the one I built). The results fell far short of what I imagined. I pictured simply handing tasks to an assistant agent, which would then adjust the task agent's behavior on its own to get them done. In practice, I still often had to prompt the handling of each specific task step by step. Add the communication between agents, and overall efficiency got slower.
+> I forced myself to develop with assistant-style agents for two weeks (Dot and Pot, the one I built). It didn't come close to what I had imagined. In my head, I'd just hand a job to the assistant agent and it would steer the task agents to get it done. In practice, I still had to prompt it line by line on how to handle specific tasks. Add the communication overhead between agents on top of that, and everything actually got slower.
 
-> The original point of an assistant was to learn the user's habits and pass some of those preferences to task agents when needed, reducing how often the user has to step in. But thinking it through, that is exactly what an agent's memory system does: Codex and Claude already extract memories from conversations and learn preferences, and they even save the extra communication overhead.
+> The whole reason I wanted an assistant was so it could learn my habits and pass my preferences down to task agents to reduce my involvement. Thinking about it now, though, that's literally what an agent's memory system already does. Codex and Claude already extract memories and learn preferences from sessions, without all the extra messaging overhead.
 
-[Twitter](https://x.com/jjybtw/status/2118369379855556943)
+[Tweet](https://x.com/jjybtw/status/2118369379855556943)
 
-I think I had gone in the wrong direction. I used to believe that once I told an assistant my personal context and preferences, it would be able to manage task agents for me. After actually trying it, I ended up confirming the details of each task with the assistant one by one. That turned out to be no better than using Claude or Codex directly and letting their memory systems do the summarizing. Claude's memory system, in fact, also summarizes user preferences from each session and organizes them into memory.
+I think I was looking in the wrong direction. I used to believe that once I gave an assistant enough context about my preferences, it could manage task agents on my behalf. In practice, I just ended up confirming every task's details with the assistant one by one. That was actually worse than using Claude or Codex directly and letting their memory systems do the summarizing - Claude's memory system already distills user preferences from each session and saves them into memory anyway.
 
-So what's more worth solving is how to pass human context to agent context more conveniently, not the superficial difference between an assistant and a CLI. I've archived the Pot project and will start again from a different direction.
+So the real problem worth solving is how to pass human context -> agent context more smoothly, not whether the interface is an assistant or a CLI. I've archived Pot and am heading in a new direction.

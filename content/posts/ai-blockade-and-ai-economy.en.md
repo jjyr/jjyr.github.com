@@ -1,18 +1,19 @@
 ---
-title: "The AI Blockade and the AI Economy"
+title: "AI Restrictions and AI Economics"
 date: 2026-06-27T15:56:34+08:00
 draft: false
-description: "Restricting access to frontier AI models could push customers toward open alternatives. I examine what that would mean for OpenAI and Anthropic’s pricing power, and for the restrictions themselves."
+description: "How do AI restrictions reshape the business? I think they push users to open models, cap OpenAI and Anthropic's pricing power, and won't last long."
+translation_model: "gemini-4-neon-medium"
 ---
 
-My view is that blockading frontier AI models is economically unsustainable.
+I don't think restricting access to top AI models is economically sustainable.
 
-The US government's rationale is to restrict frontier AI access exclusively to domestic companies to preserve American competitiveness. Economically, however, this makes little sense. Put simply, such a policy compresses the margins of OpenAI and Anthropic while inadvertently incentivizing companies worldwide to adopt open models originating from China.
+The US government wants to limit top AI models to US companies to keep them competitive, but the economics just don't work. Simply put, this policy squeezes OpenAI and Anthropic's margins and effectively pushes companies toward Chinese open models.
 
-With each new model release, OpenAI and Anthropic have historically raised effective pricing and token consumption. That dynamic is now disrupted by government regulation. Facing pressure from open-weight competitors, both labs must commit enormous capital to maintain their edge. Yet their pricing power is bounded by open models: price tokens too high, and users migrate to open alternatives. To justify premium pricing, OpenAI and Anthropic must deliver capabilities substantially ahead of open competitors to demonstrate clear superiority.
+Every time OpenAI and Anthropic ship a new model, they quietly raise prices and token usage, but government regulation interrupts that playbook. Competing against open models forces them to pour huge resources into staying ahead, yet those same open models put a ceiling on what they can charge. If the price gap gets too wide, more users will just switch. So OpenAI and Anthropic have to keep a clear lead over open models if they want to keep raising token prices.
 
-Today, those margins cannot be assured; they hinge on regulatory headwinds. Meanwhile, open-weight models continue to close the gap. A year ago, losing access to ChatGPT or Claude Code would have been deeply concerning. Today, using DeepSeek-V4 or GLM-5.2 yields remarkably close results-open models have firmly crossed the threshold of everyday viability. If open models keep improving under the blockade, more organizations will shift toward them, further eroding OpenAI and Anthropic's revenue.
+Now those margins are no longer guaranteed; they depend on which way the regulatory winds blow. Meanwhile, open models keep getting better. A year ago, I would have worried about losing access to ChatGPT and Claude code. Today, Deepseek-v4 and glm-5.2 get me pretty close - open models have already crossed the usability threshold. If they keep improving under these restrictions, more and more companies will make the switch, eating further into OpenAI and Anthropic's profits.
 
-Considering both OpenAI and Anthropic target IPOs in 2026–2027, my assessment is that strict AI restrictions will only be enforced in the short term. Regulations will likely ease subsequently to ensure both companies can expand profit margins.
+Given that both OpenAI and Anthropic are planning to IPO in 2026 or 2027, my bet is that these AI restrictions will only be strictly enforced in the short term. They'll likely loosen up later so both companies can keep growing their profits.
 
-Over the long term, token pricing faces a hard economic ceiling: beyond a certain threshold, users simply refuse to pay, regardless of model capability. The only scenario sustaining monopolistic rents is if either OpenAI or Anthropic reaches AGI first-and deploys a sophon to lock down all open-source technological progress.
+Over the long run, token prices have a hard ceiling. Past a certain point, no one will pay more no matter how capable the model gets. Unless OpenAI or Anthropic hits AGI first and deploys Sophons to lock down the tech of every open-model competitor, monopoly profits just aren't going to hold.

@@ -1,65 +1,66 @@
 ---
-title: "What Directions Are Left for Coding Agents?"
+title: "What's Left to Build in Coding Agents?"
 date: 2026-03-22T10:00:00+08:00
 draft: false
-description: "With Claude Code and Codex already available, why build a personal coding agent? I look at four places to make one your own: task orchestration, memory, scheduling and self-reflection."
+description: "With Claude Code and Codex around, what's left for a personal coding agent? I look at orchestration, memory, scheduled tasks, and self-reflection."
+translation_model: "gemini-4-neon-medium"
 ---
 
-In March 2026, AI agents can run continuously for hours generating high-quality code, yet they might still make blatantly foolish decisions on minor design details. Coding agents like Claude Code, Codex, and OpenCode have nearly conquered the market, but personal and self-hosted coding agents continue to emerge.
+In March 2026, AI agents can run for hours on end producing solid code, yet still make blatantly dumb decisions on small design details. Claude code, Codex, and Opencode have basically taken over the market, though personal, homegrown coding agents keep popping up too.
 
-I am also experimenting with writing my own coding agent. This article explores which directions are still worth pursuing for coding agents at this juncture.
+I've been building my own coding agent as well, so I wanted to think through what's still worth exploring in this space right now.
 
 ## Task Orchestration
 
-The "Big Three" (Claude Code, Codex, OpenCode) all support multi-agent orchestration.
+The big three (Claude code, Codex, and Opencode) all support multi-agent orchestration.
 
-We can use workflow orchestration plugins such as `superpowers`, `compound-engineering-plugin/`, etc., to manage the brainstorm -> plan -> execute -> review lifecycle, and assign multiple agents to act as distinct team members collaborating at specific stages.
+We can use workflow plugins like `superpowers` and `compound-engineering-plugin/` to run through a brainstorm -> plan -> execute -> review pipeline, with multiple agents stepping into different team roles along the way.
 
-Multi-agent setups prove more effective in many scenarios: assigning each agent a single domain maximizes context utilization while reducing overall run time. However, such orchestration remains largely linear-quite different from what I envision.
+Multi-agent setups already help in plenty of scenarios. Having each agent own a specific domain makes better use of context and cuts down overall runtime. Still, this kind of orchestration is mostly linear, which is pretty far from what I have in mind.
 
-In my view, task orchestration should more closely resemble real-world software engineering workflows, decomposing tasks along two dimensions:
-1. Decomposing the feature across domains.
-2. Letting the agent responsible for each domain further break down tasks within that domain.
+The orchestration I imagine looks much more like how real software development works, breaking tasks down along two dimensions:
+1. How to split a feature across domains
+2. Letting the agent responsible for each domain break its own work down further
 
-Tasks across domains could be developed in parallel on separate branches / worktrees and submitted individually. An overall reviewer and verifier would then perform final validation before merging into the main branch. Domain agents remain alive throughout the process to handle rework on demand.
+Each domain's tasks can run in parallel on separate branches or worktrees and be submitted independently, with an overarching reviewer and verifier doing the final check before merging into the main branch. The domain agents stay alive throughout the whole process so they're ready for rework whenever needed.
 
-This maximizes context efficiency while parallel execution saves substantial time.
+This setup gets the most out of context, and running things in parallel saves a lot of time.
 
 ## Memory
 
-ChatGPT introduced memory early on. I once discussed an indie game development idea with ChatGPT, which it remembered; for over a year afterward, every programming question I asked was framed using game development analogies. This left me feeling guilty about the abandoned project, and I ultimately had to wipe the memory to fix it.
+ChatGPT has had memory for a long time. I once bounced an indie game idea off it, and it remembered. For more than a year after that, every time I asked a programming question, it used game dev examples - which just made me feel guilty about abandoning the idea. In the end, I had to wipe the memory to make it stop.
 
-I see two primary roles for a memory system:
+The way I see it, a memory system serves two purposes.
 
-The first is contextual memory, supplementing the prompt context. For instance, remembering what the user is working on reduces repetitive input. I use a global `AGENTS.md` to record login procedures and purposes for remote machines, allowing ChatGPT to retain this context automatically. Since we are discussing purpose rather than implementation (which constantly evolves), I consider `AGENTS.md` a form of memory.
+The first is context memory, which fills in background context. For example, ChatGPT can remember what I'm working on so I don't have to repeat myself. I also use a global `AGENTS.md` to record how to log into my remote machines and what each one is for, so ChatGPT can keep that context automatically. I'm focused on the role memory plays rather than how it's implemented (implementations are always changing), so in my book, `AGENTS.md` counts as memory too.
 
-The second is behavioral memory-recording user habits and using historical actions to inform decisions. Recently, Codex added agent-assisted review approvals to automatically permit low-risk actions. This comes close to my expectation for decision support, though currently each review approval appears to exist in isolated context without connecting to a unified memory system.
+The second is behavioral memory: remembering how I act and using past behavior to help make decisions. Recently, Codex added an agent-based approval reviewer that auto-approves low-risk actions. That's getting close to the kind of decision support I want, except right now each approval review seems to run in an isolated context without tapping into a memory system.
 
-A proper memory system must record, update, and decay memories automatically. Adding instructions to a global `AGENTS.md` and updating it periodically achieves similar results today, but still frequently relies on manual prompt triggers. A superior memory system would enable users to define memory policies and adapt memories more proactively.
+A memory system needs to record, update, and decay memories automatically. We can approximate this today by adding some instructions to a global `AGENTS.md` and updating it periodically, though it still often takes a manual prompt to trigger. A better memory system would let us customize how memories are managed and update them much more proactively.
 
 ## Scheduled Tasks
 
-The latest Claude Code supports scheduled tasks, though I can no longer use it.
+The latest `claude code` supports scheduled tasks, though I don't have access to it anymore.
 
-I frequently combine agents with cron jobs to manage servers.
+I often use a mix of agents and scheduled jobs to manage my servers.
 
-Operating system cron jobs inspect application logs daily and generate reports.
-An AI agent analyzes the report to determine application health. If unexpected conditions occur, it summarizes them into a bug report, which a coding agent later fixes. Afterward, an AI agent analyzes whether our cron scripts should be updated to observe additional areas.
+An OS cron job checks application logs on the server every day and generates a report.
+An AI agent then analyzes the report to judge whether the app looks healthy. If it spots anything unexpected on the server, it summarizes the issue into a bug report, which a coding agent picks up and fixes. After the fix, the AI agent reviews whether our scheduled script itself needs tweaking to watch more things next time.
 
-Collect logs -> Agent summarizes -> Detect anomalies -> Generate bug report -> Optimize script next iteration
+Collect logs -> agent summarizes -> check for anomalies -> file bug report -> improve the script for next time
 
-I regularly prompt the AI with essentially identical instructions; native agent support for scheduled tasks makes this workflow far more automated.
+I end up prompting AI on a regular schedule with pretty much the same prompts every time. Built-in scheduling in an agent would automate a lot of this.
 
-## Introspection
+## Self-Reflection
 
-The sections on memory and scheduled tasks already touched upon introspection. When we instruct a coding agent to optimize code further, double-check errors, or refine a workflow, it often provides actionable suggestions.
+Both the memory and scheduled tasks sections already touch on self-reflection. When we tell a coding agent to refine the code again, double-check for bugs, or tighten up the workflow, it usually comes back with genuinely useful suggestions.
 
-Optimizing a coding agent is true metaprogramming: every improvement immediately benefits all projects and subsequent development cycles.
+Improving a coding agent is real metaprogramming - every tweak carries over directly to all our projects and future workflows.
 
-Introspection should be integrated directly into the workflow, eliminating repeated manual prompting.
+Self-reflection should be built right into the workflow instead of something we have to trigger by hand over and over.
 
 ## Omakase
 
-In the distant future, upcoming features from Claude Code / Codex may flatten differentiation across coding agents. But until models approach perfection, the areas discussed here-and potentially many more-leave ample room for personalized agent specialization.
+Maybe in the distant future, new features in Claude code and Codex will flatten out every difference between coding agents. Until models get close to perfect, though, there's still plenty of room for personal agents to differentiate themselves across the areas I've covered here, and plenty of others too.
 
-> *Omakase* refers to leaving the menu entirely to the chef; even within the bounds of traditional Japanese cuisine, there is ample room for distinct expression.
+> Omakase means leaving the menu entirely up to the chef - even with a fairly small set of Japanese dishes, there's still plenty of room to stand out.

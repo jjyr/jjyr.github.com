@@ -1,94 +1,97 @@
 ---
-title: "Why I Still Believe Samsung Is Worth Investing In"
+title: "Why I Still Think Samsung Is Worth Investing In"
 date: 2026-02-25T15:02:03+08:00
 draft: false
-description: "After a year of gains in Samsung shares, why would I still consider buying on a pullback? I trace AI compute demand back to high-bandwidth memory and examine Samsung’s place in that market."
+description: "Samsung has rallied for a year, yet I'm still eyeing dips. I trace the AI supply chain to HBM and look at what rising memory demand means for this bet."
+translation_model: "gemini-4-neon-medium"
 ---
 
-When gold miners crowd the hills, sell shovels instead.
+When too many people crowd into digging for gold, it's better to sell shovels.
 
-If you cannot sell shovels, invest in the companies that do.
+If I can't sell shovels myself, I'll invest in the companies that do.  
 
-If shovels have become too expensive, move further upstream:
+And if the shovel makers are already too expensive, I just move further upstream,
 
-Identify the **most profitable and irreplaceable players** along the entire value chain, and invest there.
+find the **most profitable, most irreplaceable players** in the whole chain, and put my money there.
 
-Wall Street can short, but the AI gold mountain will not be ignored.
+Wall Street can short all it wants, but nobody is going to ignore a gold mine as big as AI.
 
-These are my reflections during the "Great AI Era."
+That's roughly how I've been thinking about this "Great AI Era."
 
-Over the past year, Samsung Electronics has nearly doubled. I missed the initial run-up. Yet I increasingly believe Samsung occupies the core shovel-seller position in this wave of AI infrastructure.
+Over the past year, Samsung Electronics has nearly doubled. I missed the boat earlier, but the more I look at it, the more I feel Samsung sits right at the core of the picks-and-shovels layer for this wave of AI infrastructure.
 
-## The Great AI Era: What Is the Real "Shovel"?
+## The Great AI Era: What Are the Real "Shovels"?
 
-In recent years, Nvidia has been the undisputed shovel seller, reporting soaring profits quarter after quarter.
+Over the past few years, everyone knows Nvidia has been the one selling shovels, with profits climbing quarter after quarter.
 
-Yet a Sword of Damocles hangs overhead:
+Still, there is a sword of Damocles hanging over it:
 
-Google's TPU, Amazon's Trainium, and proprietary silicon from Chinese tech giants like Alibaba and Huawei.
+Google's TPUs, Amazon's Trainium, and custom in-house chips from Chinese players like Alibaba and Huawei.
 
-Capable hyperscalers refuse to surrender their margins to Nvidia indefinitely, turning in droves to in-house silicon.
+None of the companies with the resources to build their own silicon want to hand their margins over to Nvidia, so they're all rolling their own chips.
 
-This sword has hovered in the air since last year's "DeepSeek moment." It will not drop suddenly; rather, it will gradually slice into Nvidia’s margins-first replacing Nvidia silicon in inference workloads, then progressively encroaching on training clusters, eventually showing up in Nvidia’s forward order books.
+That sword has been hanging there since last year's DeepSeek moment. It probably won't drop all at once. Instead, it's more likely to chip away slowly at Nvidia's margins, starting with custom silicon taking over part of inference, then gradually moving into training, until it eventually shows up in Nvidia's orders.
 
-Tracing the supply chain upstream: tech giants will develop in-house chips to defend margins, but custom ASICs cannot be conjured from sand alone. High Bandwidth Memory (HBM) is the indispensable bottleneck.
+So if we move further upstream: deep-pocketed companies can protect their margins by designing their own chips, sure, but they aren't making chips out of raw sand. That's what led me to high-bandwidth memory (HBM).
 
-Whether running on Nvidia GPUs or in-house ASICs, AI models cannot train or infer without memory bandwidth.
+Whether it's a GPU or a custom ASIC, no chip can run AI training or inference without memory bandwidth.
 
-At its core, AI model training is:
+At its core, AI model training comes down to:
 
 > Compute × Bandwidth × Storage
 
-Custom silicon can bypass Nvidia GPUs, but it cannot bypass HBM.
+Custom chips can bypass Nvidia's GPUs, but they still can't do without HBM.
 
-TPUs require HBM; Trainium may avoid HBM in certain architectures, but still relies on high-speed DDR from Samsung and SK Hynix.
+TPUs need HBM. Trainium doesn't use HBM, yet it still relies on DDR from Samsung and SK Hynix.
 
-## Samsung's Strategic Moat
+## Samsung's Niche
 
-* One of the world’s three leading DRAM manufacturers  
-* A core supplier of advanced HBM  
-* In-house leading-edge foundry fabrication capabilities  
+* One of the world's top three DRAM makers  
+* A core supplier of HBM  
+* In-house foundry and wafer manufacturing capabilities  
 
-In the current supply chain hierarchy, Samsung and SK Hynix sit right at the front, commanding the high-margin HBM product category.
+In today's supply chain, Samsung and SK Hynix sit right near the front, holding onto HBM, one of the highest-margin components in the stack.
 
-Against the backdrop of US-China geopolitical competition, both American and Chinese tech firms require advanced memory technology. Regardless of which camp expands faster, the colossal market size is sufficient to buoy earnings for Samsung and SK Hynix.
+Against the backdrop of US-China rivalry, both American and Chinese companies need HBM technology. Whichever side the market leans toward, the sheer demand is more than enough to push Samsung's and SK Hynix's profits higher.
 
-Amid cross-strait geopolitical risks surrounding Taiwan, South Korean semiconductor infrastructure carries markedly lower existential risk compared to TSMC, while offering the advanced foundry alternatives sought by US supply chains.
+And compared to TSMC under the shadow of Taiwan Strait tensions, South Korean chipmakers carry much lower geopolitical risk, while also offering the advanced foundry capacity the US is looking for.
 
-This provides Samsung with an attractive profile: high margins coupled with comparatively muted geopolitical exposure.
+That means Samsung pairs high margins with relatively low geopolitical risk.
 
-## HBM Growth Potential: Are Latecomers Just Holding the Bag?
+## How Much Room Does HBM Have to Grow? Am I Just Holding the Bag Here?
 
-I prompted an AI model to simulate the relationship between earnings growth and share price performance.
+I had AI run a quick simulation on the relationship between profit growth and stock price.
 
-Because buying individual South Korean shares directly can be cumbersome, I chose the EWY ETF-a basket of South Korean equities where Samsung and SK Hynix account for roughly ~45% of total holdings.
+Since buying Korean stocks directly is a hassle, I went straight for EWY, an ETF holding a basket of South Korean equities where Samsung and SK Hynix make up roughly 45%.
 
-I ran the following projection:
+Here's the scenario I asked AI to model:
 
-If Samsung and SK Hynix see their HBM earnings grow 30% annually, while other divisions remain flat and EWY’s P/E multiple holds steady, how would share prices evolve?
+Suppose HBM profits at Samsung and SK Hynix grow 30% a year, profits from their other businesses stay flat, and EWY's P/E multiple doesn't change. What happens to the share price?
 
-Based on HBM's current profit contributions, over five years this implies SK Hynix +108% and Samsung +54%, translating into EWY +34.6% (roughly a 6% annualized return).
+Going by HBM's current share of both companies' profits, five years out that works out to +108% for SK Hynix and +54% for Samsung, which translates to +34.6% for EWY, or about 6% annualized.
 
-Yet a 30% growth rate is exceptionally conservative. Nvidia's average net income growth over the past three years hovered around ~88%. Modeling alternative scenarios:
+Still, 30% is extremely conservative. Nvidia's average annual profit growth over the past three years has been around 88%. Let's plug in two other scenarios to see how it looks:
 
 | HBM Growth Rate | EWY Annualized Return |
-| --- | --- |
+|-----------|----------|
 | 30% | ~6% |
 | 50% | ~13% |
 | 80% | ~27% |
 
-How you structure this forecast depends on your outlook on AI infrastructure buildout. Consider Nvidia’s net income trajectory over the past five years:
+
+What growth rate to plug in really depends on how far AI infrastructure goes. For reference, here is Nvidia's profit growth over the past five years:
 
 - +125%
 - -55%
 - +581%
 - +145%
 
-## Let the Music Play On
 
-"The duck is the first to know when spring waters warm."
-Programmers are the first ducks in the pond.
+## Keep the Music Playing, Keep Dancing
 
-Many worry the AI cycle is nearing its tail end or teetering toward a dot-com style bust. But as a software engineer who uses AI tools every day-writing code with AI, generating this Hugo blog with AI, and cross-referencing market data with AI-this feels like the closest thing to an Industrial Revolution I have ever witnessed. If we are genuinely embarking on a new industrial era, what is there to fear?
+As the old Chinese saying goes, the ducks are the first to feel the river warming up in spring.
+Programmers are that first batch of ducks.
 
-Samsung and SK Hynix have already surged over the past year. I did not track or hold them previously, but I have resolved to practice what I preach: accumulating quality positions on dips.
+A lot of people worry that AI is nearing the end of its run, or that it's another dot-com bubble waiting to burst. But as a programmer who uses AI tools every single day - writing code with AI, generating my blog site with AI, and cross-checking stock market data with AI - this is the closest I've ever felt to living through an "Industrial Revolution." If we really are entering a new Industrial Revolution, what is there to be afraid of?
+
+Samsung and SK Hynix have already had a massive year. I wasn't paying attention to them before and never held their shares, but from here on I'm going to put my money where my mouth is and start building a position on the dips.
