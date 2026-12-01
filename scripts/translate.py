@@ -25,6 +25,7 @@ from post_files import Post, english
 from normalize_translation import normalize_translation
 
 DEFAULT_TIMEOUT_SECONDS = int(os.getenv("BLOG_AGY_TIMEOUT", "300"))
+TRANSLATE_PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "translate.md"
 
 
 def find_agy_binary(custom_path: str | None = None) -> str:
@@ -106,23 +107,11 @@ def translate_article(
     if not sections:
         return None, None, ""
 
-    prompt = (
-        "You are a technical translator.\n"
-        "Translate the following Chinese blog post into natural, idiomatic English as a coherent whole "
-        "so terminology stays consistent across the title, description, and body.\n\n"
-        "RULES:\n"
-        "1. Preserve the author's tone, voice, and concise personal-blog style.\n"
-        "2. Stay strictly faithful to the original meaning; do not add, omit, or embellish ideas.\n"
-        "3. Keep proper nouns, project names, and existing English technical terms as written; if the title is already in English, keep it unchanged.\n"
-        "4. For well-known quotes or wordplay, use the standard English wording and preserve the pun.\n"
-        "5. DO NOT translate code blocks (```...```) or inline code (`...`). Keep code, ASCII diagrams, and commands untouched.\n"
-        "6. For Markdown links [text](url), translate only the link text and never modify the URL, HTML tags, image paths, or Markdown structure.\n"
-        "7. Avoid em dashes (—); use commas, parentheses, or spaced hyphens ( - ) instead.\n"
-        "8. Keep <translated_description> concise (ideally under 155 characters) for search engine snippets.\n"
-        "9. Output ONLY the following XML blocks in order, with no preamble, commentary, or outer code fence:\n"
-        + "\n".join(f"   - {tag}" for tag in expected_tags)
-        + "\n\n"
-        + "\n\n".join(sections)
+    template = TRANSLATE_PROMPT_PATH.read_text(encoding="utf-8")
+    prompt = template.replace(
+        "{expected_tags}", "\n".join(f"- {tag}" for tag in expected_tags)
+    ).replace(
+        "{sections}", "\n\n".join(sections)
     )
 
     raw_res = call_agy(prompt, agy_path, model)
@@ -173,12 +162,9 @@ def translate_file(path: Path, agy_path=None, model=None, force=False, summary_o
         if model:
             output.set("translation_model", model)
     elif translate_description:
-        prompt = (
-            "Translate this Chinese article summary into concise English (ideally under 155 characters for search snippets). "
-            "Use plain text only, without quotes or em dashes (—).\n\n" + description
-        )
-        summary = " ".join(call_agy(prompt, binary, model).split())
-        output.set("description", normalize_translation(summary))
+        _, out_desc, _ = translate_article(None, description, "", binary, model)
+        if out_desc is not None:
+            output.set("description", normalize_translation(out_desc))
     output.save(target)
 
 

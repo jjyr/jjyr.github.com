@@ -44,3 +44,7 @@ ogImage = "/images/og-default.jpg"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+  [markup.highlight]
+    noClasses = false
+    guessSyntax = false
+    tabWidth = 4
