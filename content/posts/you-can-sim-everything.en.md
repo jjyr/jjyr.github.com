@@ -2,7 +2,7 @@
 title: "You Can Sim Everything"
 date: 2026-11-30T16:57:12+08:00
 description: "I used agents to build deterministic simulation tests in Fiber and Canban, then mined Git bug-fix history to see what the tests missed."
-draft: true
+draft: false
 translation_model: "gemini-4-neon-medium"
 ---
 
@@ -26,7 +26,7 @@ With DST, we don't have to maintain a huge pile of unit tests to cover every pat
 
 ## In Practice
 
-The first project I tried this on was Fiber. Fiber is a payment channel network where nodes talk over P2P, run complex protocols to execute transactions, and have to defend against Byzantine attacks. All the ways those things can fail together make it a natural fit for DST.
+The first project I tried this on was [Fiber](https://github.com/nervosnetwork/fiber). Fiber is a payment channel network where nodes talk over P2P, run complex protocols to execute transactions, and have to defend against Byzantine attacks. All the ways those things can fail together make it a natural fit for DST.
 
 I asked an agent to analyze the codebase. It suggested using Tokio's turmoil to simulate network faults and adding a few fault-injection hooks into our own code. Most of the simulation code lives in a separate crate, while the existing codebase just needs a handful of hooks for simulation mode.
 

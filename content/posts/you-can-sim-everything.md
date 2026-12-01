@@ -2,7 +2,7 @@
 title: "You Can Sim Everything"
 date: 2026-11-30T16:57:12+08:00
 description: "我在 Fiber 和 Canban 里用 agent 搭建确定性模拟测试，也开始用 Git 历史里修过的 bug，反过来检查这套测试漏掉了什么。"
-draft: true
+draft: false
 ---
 
 ## AI 无尽的 review
@@ -25,7 +25,7 @@ DST 是一种依靠确定性模拟来测试的技术。几年前我看到过 Tig
 
 ## 实际应用
 
-我第一个试的项目是 Fiber。Fiber 是一个支付通道网络，节点之间通过 P2P 通信，通过复杂的协议来执行 P2P 交易，还得考虑拜占庭环境下的各种攻击风险。这些可能出现的故障组合在一起，正好是 DST 的拿手好戏。
+我第一个试的项目是 [Fiber](https://github.com/nervosnetwork/fiber)。Fiber 是一个支付通道网络，节点之间通过 P2P 通信，通过复杂的协议来执行 P2P 交易，还得考虑拜占庭环境下的各种攻击风险。这些可能出现的故障组合在一起，正好是 DST 的拿手好戏。
 
 我让 agent 分析了代码，它建议用 Tokio 的 turmoil 来模拟网络故障，再在我们自己的代码里加几个故障注入接口。大部分模拟代码都放在单独的 crate 里，原有代码则需要加上模拟时用到的一些注入调用。
 

@@ -19,9 +19,7 @@ Maintain a minimal bilingual personal site and blog built with Hugo.
 ## Posts and translations
 
 - Use minimal YAML front matter with `title`, `date` (including time and UTC offset), and `draft`. See `archetypes/default.md` for the template.
-- When generating or regenerating an English post with `scripts/translate.py`, select the model with `--model` and record its identifier in the translated `.en.md` front matter as `translation_model`.
+- When generating or regenerating an English post with `scripts/translate.py`, select the model with `--model` and record its identifier in the translated `.en.md` front matter as `translation_model`. Only backfill `translation_model` when the model used for that translation can be verified.
 - Fill missing Chinese and English `description` fields for search and previews. Preserve existing summaries unless the corresponding step is forced.
 - On changes to an English article, run its title, description and Markdown prose through `scripts/normalize_translation.py` to replace em dashes (`—`) with hyphens (`-`). Select by Git diff without a completion marker.
 - Optimize changed PNG and JPEG assets losslessly, retaining metadata and replacing the source only when smaller.
-- On translated post pages, render “Translated from Chinese by <model>.” after the body and before post navigation. Use the existing blockquote style with its thin left border and secondary text color.
-- Omit the credit on original posts and on translations with no recorded model. Only backfill a model identifier when the model used for that translation can be verified.
