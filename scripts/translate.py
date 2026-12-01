@@ -118,7 +118,8 @@ def translate_article(
         "5. DO NOT translate code blocks (```...```) or inline code (`...`). Keep code, ASCII diagrams, and commands untouched.\n"
         "6. For Markdown links [text](url), translate only the link text and never modify the URL, HTML tags, image paths, or Markdown structure.\n"
         "7. Avoid em dashes (—); use commas, parentheses, or spaced hyphens ( - ) instead.\n"
-        "8. Output ONLY the following XML blocks in order, with no preamble, commentary, or outer code fence:\n"
+        "8. Keep <translated_description> concise (ideally under 155 characters) for search engine snippets.\n"
+        "9. Output ONLY the following XML blocks in order, with no preamble, commentary, or outer code fence:\n"
         + "\n".join(f"   - {tag}" for tag in expected_tags)
         + "\n\n"
         + "\n\n".join(sections)
@@ -173,7 +174,7 @@ def translate_file(path: Path, agy_path=None, model=None, force=False, summary_o
             output.set("translation_model", model)
     elif translate_description:
         prompt = (
-            "Translate this Chinese article summary into English. "
+            "Translate this Chinese article summary into concise English (ideally under 155 characters for search snippets). "
             "Use plain text only, without quotes or em dashes (—).\n\n" + description
         )
         summary = " ".join(call_agy(prompt, binary, model).split())

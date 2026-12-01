@@ -419,6 +419,7 @@ img {
 .post-content .profile-headline {
   margin: 0;
   font-size: 1rem;
+  font-weight: 400;
   line-height: 1.45;
   color: var(--text);
 }

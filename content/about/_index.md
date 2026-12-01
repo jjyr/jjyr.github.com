@@ -1,5 +1,6 @@
 ---
 title: "关于"
+description: "关于 JJy：独立学者，关注 AI 与游戏，记录思考与工具项目。"
 layout: about
 outputs: [HTML]
 ---
@@ -7,7 +8,7 @@ outputs: [HTML]
 <div class="profile-card">
   <img src="/images/jjybtw-avatar.jpg" alt="JJy" class="about-avatar">
   <div class="profile-meta">
-    <p class="profile-headline"><strong>JJy</strong> <span class="profile-sep">·</span> 独立学者 | AI | 游戏</p>
+    <h1 class="profile-headline"><strong>JJy</strong> <span class="profile-sep">·</span> 独立学者 | AI | 游戏</h1>
     <p class="profile-links"><a href="https://github.com/jjyr" target="_blank" rel="noopener noreferrer">GitHub</a> <span>·</span> <a href="https://x.com/jjybtw" target="_blank" rel="noopener noreferrer">X</a> <span>·</span> <a href="mailto:jjyruby@gmail.com">Email</a></p>
   </div>
 </div>

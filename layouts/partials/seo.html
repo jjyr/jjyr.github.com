@@ -1,6 +1,6 @@
 {{- $title := "" -}}
 {{- if .IsHome -}}
-  {{- $title = .Site.Title -}}
+  {{- $title = .Title | default .Site.Title -}}
 {{- else -}}
   {{- $title = printf "%s · %s" .Title .Site.Title -}}
 {{- end -}}
@@ -27,6 +27,19 @@
 {{- else with .Params.images -}}
   {{- $image = index . 0 -}}
   {{- $hasCustomImage = true -}}
+{{- end -}}
+
+{{- if and (not $image) .IsPage (eq .Section "posts") -}}
+  {{- range findRESubmatch `!\[[^\]]*\]\(([^)\s]+)` .RawContent -}}
+    {{- if not $image -}}
+      {{- $candidate := index . 1 -}}
+      {{- $lower := lower $candidate -}}
+      {{- if or (strings.HasSuffix $lower ".jpg") (strings.HasSuffix $lower ".jpeg") (strings.HasSuffix $lower ".png") (strings.HasSuffix $lower ".webp") -}}
+        {{- $image = $candidate -}}
+        {{- $hasCustomImage = true -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 
 {{- if not $image -}}
@@ -62,8 +75,38 @@
   {{- $ogType = "article" -}}
 {{- end -}}
 
+{{- $sameAs := slice -}}
+{{- with .Site.Params.github }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- with .Site.Params.x }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+
+{{- $person := dict
+  "@type" "Person"
+  "name" (.Site.Params.name | default .Site.Title)
+  "url" ("about/" | absLangURL)
+-}}
+{{- with .Site.Params.avatar -}}
+  {{- $person = merge $person (dict "image" (. | absURL)) -}}
+{{- end -}}
+{{- if gt (len $sameAs) 0 -}}
+  {{- $person = merge $person (dict "sameAs" $sameAs) -}}
+{{- end -}}
+
 <meta name="description" content="{{ $description }}">
+{{- if eq .Kind "404" -}}
+<meta name="robots" content="noindex">
+{{- else -}}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if .IsTranslated -}}
+  {{- $xDefault := .Permalink -}}
+  {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+    {{- if eq .Language.Lang "zh" -}}
+      {{- $xDefault = .Permalink -}}
+    {{- end -}}
+  {{- end }}
+<link rel="alternate" hreflang="x-default" href="{{ $xDefault }}">
+{{- end -}}
+{{- end }}
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="{{ $ogType }}">
@@ -79,14 +122,14 @@
       {{- $altLocale = "en_US" -}}
     {{- else if .Language.Locale -}}
       {{- $altLocale = replace .Language.Locale "-" "_" -}}
-    {{- end -}}
+    {{- end }}
 <meta property="og:locale:alternate" content="{{ $altLocale }}">
   {{- end -}}
 {{- end -}}
-{{- if $image -}}
+{{- if $image }}
 <meta property="og:image" content="{{ $image }}">
 <meta property="og:image:alt" content="{{ $title }}">
-{{- if eq $image ("/images/og-default.jpg" | absURL) -}}
+{{- if eq $image ("/images/og-default.jpg" | absURL) }}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -96,31 +139,54 @@
 {{- $article := dict
   "@context" "https://schema.org"
   "@type" "BlogPosting"
-  "mainEntityOfPage" .Permalink
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  "url" .Permalink
   "headline" .Title
   "description" $description
   "inLanguage" .Language.Locale
-  "author" (dict "@type" "Person" "name" (.Site.Params.name | default .Site.Title) "url" ("about/" | absLangURL))
+  "author" $person
+  "publisher" $person
   "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")
   "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "wordCount" .WordCount
 -}}
-{{- if $hasCustomImage }}{{ $article = merge $article (dict "image" $image) }}{{ end }}
+{{- if $image }}{{ $article = merge $article (dict "image" $image) }}{{ end }}
 <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
 <meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05-07:00" }}">
 <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
 <meta property="article:author" content="{{ .Site.Params.name | default .Site.Title }}">
-{{- end -}}
+{{- else if .IsHome -}}
+{{- $website := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" .Site.Title
+  "url" .Permalink
+  "description" $description
+  "inLanguage" .Language.Locale
+  "author" $person
+-}}
+<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+{{- else if eq .Layout "about" -}}
+{{- $profile := dict
+  "@context" "https://schema.org"
+  "@type" "ProfilePage"
+  "url" .Permalink
+  "inLanguage" .Language.Locale
+  "mainEntity" (merge $person (dict "description" $description))
+-}}
+<script type="application/ld+json">{{ $profile | jsonify | safeJS }}</script>
+{{- end }}
 
 <!-- Twitter -->
 <meta name="twitter:card" content="{{ $twitterCard }}">
 <meta name="twitter:url" content="{{ .Permalink }}">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $description }}">
-{{- if $image -}}
+{{- if $image }}
 <meta name="twitter:image" content="{{ $image }}">
 <meta name="twitter:image:alt" content="{{ $title }}">
 {{- end -}}
-{{- with $twitterHandle -}}
+{{- with $twitterHandle }}
 <meta name="twitter:site" content="{{ . }}">
 <meta name="twitter:creator" content="{{ . }}">
 {{- end -}}

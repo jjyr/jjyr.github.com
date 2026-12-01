@@ -16,7 +16,7 @@ def summarize(path, model=None, force=False):
     if not force and (post.fields.get("description") or "").strip():
         return
     prompt = (
-        "为以下博客文章写一至两句简明的中文搜索摘要，概括作者的具体观点。"
+        "为以下博客文章写一至两句简明的中文搜索摘要（控制在 60 到 80 个汉字左右），概括作者的具体观点。"
         "只输出纯文本摘要，勿添加前言、引号、Markdown 或正文没有的信息。\n\n"
         + post.fields["title"] + "\n\n" + post.body
     )

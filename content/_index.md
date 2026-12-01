@@ -1,3 +1,3 @@
 ---
-title: "JJy"
+title: "JJy's Blog"
 ---
