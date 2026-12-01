@@ -16,15 +16,9 @@ The core idea is simple: gains in AI can be reinvested to improve AI itself.
 
 Zooming out a bit, each jump in model intelligence speeds up work across human industries. Those gains then flow back into semiconductors, model research, new energy, and everything else that feeds the next generation of AI.
 
-That feedback loop got me thinking: is there anything in nature that works like RSI?
+That feedback loop reminds me of the G-virus from *Resident Evil*. It keeps driving its host to mutate: every time the boss shows up, it has gone through another round of RSI, jumping from G1 all the way to G5 in both form and destructive power. Yet those mutations come at a price. By its final G5 form, it hasn't become some perfected organism - it's a bloated mass of flesh that its own skeleton can't support, weighed down by its energy demands and stuck in a narrow tunnel.
 
-My first thought was rabbits breeding. They mature fast, and each newborn quickly becomes part of the next wave of reproduction. Start with two rabbits, and after a few cycles they'll take over an entire island. Still, that only captures replication, not self-improvement. A 100th-generation rabbit isn't any smarter or more capable than the first two - there are just a lot more of them.
-
-A recent Resident Evil movie gave me a better analogy: the G-virus. It keeps forcing its host to mutate. Every time the boss shows up in the game, it's gone through another round of RSI, evolving from G1 all the way to G5, jumping up a tier in form and destructive power each time.
-
-Anyone who's played the game knows those mutations come at a price. Early on, they make the boss stronger. By its final G5 form, though, it hasn't become some perfected creature - it's a bloated mass of flesh that its own skeleton can't even support, weighed down by its energy demands and stuck in a narrow tunnel. It's just a video game plot, sure, but it lines up surprisingly well with how limits work in the real world.
-
-So what happens if AI tries to iterate on itself endlessly like the G-virus?
+If AI tries to iterate on itself endlessly like that, what happens in the real world?
 
 ## Moore's Law Redux and the Real-World Loop
 

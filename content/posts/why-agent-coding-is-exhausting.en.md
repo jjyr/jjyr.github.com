@@ -2,7 +2,7 @@
 title: "Why Does Coding with Agents Leave Me So Exhausted?"
 date: 2026-10-23T23:12:36+08:00
 lastmod: 2026-11-08T15:11:31+08:00
-draft: false
+draft: true
 description: "Why does coding with agents leave me drained? I look at workflow friction, building Pot, and why I archived it to focus on passing human context."
 translation_model: "gemini-4-neon-medium"
 ---
