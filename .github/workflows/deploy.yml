@@ -38,6 +38,15 @@ jobs:
           install_args: hugo-extended
           cache: true
 
+      - name: Sync profile from jjyr/jjyr
+        run: |
+          if curl -fsSL --retry 3 https://raw.githubusercontent.com/jjyr/jjyr/main/profile.yaml -o data/profile.yaml.tmp; then
+            mv data/profile.yaml.tmp data/profile.yaml
+          else
+            rm -f data/profile.yaml.tmp
+            echo "::warning::Failed to fetch profile.yaml from jjyr/jjyr; using repository copy."
+          fi
+
       - name: Build site
         env:
           # The setup step installed the only tool needed by this task.

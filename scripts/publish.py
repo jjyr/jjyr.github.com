@@ -15,6 +15,7 @@ from normalize_translation import normalize_post
 from optimize_images import optimize
 from post_files import english, originals
 from summarize import summarize
+from sync_profile import sync_profile
 from translate import configured_model, translate_file
 from validate import validate
 
@@ -38,6 +39,10 @@ def snapshot(revision):
 
 
 def prepare(base):
+    try:
+        sync_profile()
+    except Exception as exc:
+        print(f"Warning: failed to sync profile.yaml ({exc}); using local copy.", flush=True)
     model = configured_model()
     changed_content = set(changed(base, "content"))
     post_paths = set(originals())
@@ -78,7 +83,7 @@ def publish():
         base = empty_tree()
     with snapshot(head):
         prepare(base)
-        git("add", "--", "content", "static/images")
+        git("add", "--", "content", "static/images", "data/profile.yaml")
         if git("diff", "--cached", "--name-only"):
             git("commit", "-m", "Prepare blog content for publication")
         prepared = git("rev-parse", "HEAD")

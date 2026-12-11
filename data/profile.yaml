@@ -1,0 +1,37 @@
+name: JJy
+handle: jjy@lab
+
+focus:
+  zh:
+    - AI Agents
+    - 系统
+    - 游戏
+  en:
+    - AI Agents
+    - Systems
+    - Games
+
+tagline:
+  en: "VibeCoding... Trying to do more stuff with AI"
+
+links:
+  blog: https://jjylab.com
+  github: https://github.com/jjyr
+  x: https://x.com/jjybtw
+  x_handle: "@jjybtw"
+
+projects_heading: Side Projects
+
+projects:
+  - name: canban.dev
+    url: https://canban.dev
+    slogan: Canban = Kanban + Herdr workbench
+    desc:
+      zh: 面向 AI 编程 Agent 的可视化看板、自定义工作流与原生终端工作台
+      en: Visual Kanban, custom workflows, and native terminal workbench for AI coding agents.
+  - name: dst
+    url: https://github.com/jjyr/dst
+    slogan: Agent Skills for Deterministic Simulation Testing
+    desc:
+      zh: 面向 Rust / Go / TypeScript / Python 的确定性模拟测试（DST）Agent 技能集，覆盖搭建、验证与排障
+      en: Agent skills for building, verifying, and triaging DST harnesses in Rust, Go, TypeScript, and Python.

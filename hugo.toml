@@ -20,7 +20,7 @@ posts = "/posts/:slugorcontentbasename/"
     weight = 1
     title = "JJy"
     [languages.zh.params]
-      description = "JJy · 独立学者 | AI | 游戏"
+      description = "JJy · AI Agents · 系统 · 游戏"
 
   [languages.en]
     locale = "en"
@@ -29,7 +29,7 @@ posts = "/posts/:slugorcontentbasename/"
     weight = 2
     title = "JJy"
     [languages.en.params]
-      description = "JJy · Independent Thinker | AI | Gaming"
+      description = "JJy · AI Agents · Systems · Games"
 
 [params]
 name = "JJy"

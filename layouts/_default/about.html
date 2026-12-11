@@ -1,7 +1,53 @@
 {{ define "main" }}
+{{- $lang := .Language.Lang -}}
+{{- $profile := hugo.Data.profile -}}
+{{- $focus := index $profile.focus $lang | default $profile.focus.en -}}
+{{- $bio := index $profile.bio $lang | default $profile.bio.en -}}
 <article class="post home-about">
   <div class="post-content">
+    <div class="profile-card">
+      <img src="{{ site.Params.avatar }}" alt="{{ $profile.name }}" class="about-avatar">
+      <div class="profile-meta">
+        <h1 class="profile-headline"><strong>{{ $profile.name }}</strong>{{ with $focus }} <span class="profile-sep">·</span> {{ delimit . " · " }}{{ end }}</h1>
+        <p class="profile-links">
+          {{- with $profile.links.github }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>{{ end -}}
+          {{- with $profile.links.x }} <span>·</span> <a href="{{ . }}" target="_blank" rel="noopener noreferrer">X</a>{{ end -}}
+          {{- with $profile.links.email }} <span>·</span> <a href="mailto:{{ . }}">Email</a>{{ end -}}
+        </p>
+      </div>
+    </div>
+
+    {{ with $bio }}<p class="profile-bio">{{ . }}</p>{{ end }}
+
+    {{ with $profile.projects }}
+    <section class="home-section">
+      <h2 class="section-label">{{ $profile.projects_heading | default "Side Projects" }}</h2>
+      <ul class="project-list" role="list">
+        {{- range . }}
+        {{- $desc := index .desc $lang | default .desc.en -}}
+        <li class="project-item">
+          <a href="{{ .url }}" class="project-link" target="_blank" rel="noopener noreferrer">{{ .name }} ↗</a>
+          <span class="project-desc">
+            {{- with .slogan }}
+            <span class="project-slogan">{{ . }}</span>
+            {{- end }}
+            {{- with $desc }}
+            <span>{{ . }}</span>
+            {{- end }}
+          </span>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{ end }}
+
     {{ .Content }}
+
+    {{ if eq $lang "zh" }}
+    <p class="home-footnote">大部分文章是中文写作，使用 AI 辅助翻译 · <a href="{{ "/" | relLangURL }}">阅读文章 →</a></p>
+    {{ else }}
+    <p class="home-footnote">Most articles are written in Chinese and translated with AI · <a href="{{ "/" | relLangURL }}">Read posts →</a></p>
+    {{ end }}
   </div>
 </article>
 {{ end }}

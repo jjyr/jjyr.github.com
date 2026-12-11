@@ -44,3 +44,7 @@ run = "uv run --script scripts/normalize_translation.py"
 
 [tasks.optimize-images]
 run = "uv run --script scripts/optimize_images.py"
+
+[tasks.sync-profile]
+description = "Pull latest data/profile.yaml from jjyr/jjyr"
+run = "uv run --script scripts/sync_profile.py"
